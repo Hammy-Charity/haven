@@ -48,6 +48,6 @@ As soon as the URL and publishable key are set, the site leaves demo mode and us
 
 - Each organization can have up to 5 sign-ins, each with a title. One is the main contact, who adds and removes the others from **Dashboard → People**. Everyone is emailed when people change.
 - Account recovery: in **Admin → the organization → Account recovery**, staff can freeze the organization (it can look but not change anything) and replace a lost or hacked email after checking who the person is. The old email is signed out.
-- Payout details can't be changed directly by members. A request waits 48 hours, everyone at the organization and Haven's owners and staff are emailed, and anyone at the organization can cancel it. An hourly `pg_cron` job applies due changes. Staff can cancel or apply early.
+- Payout details can't be changed directly by members. A request waits 48 hours, everyone at the organization and Givehall's owners and staff are emailed, and anyone at the organization can cancel it. An hourly `pg_cron` job applies due changes. Staff can cancel or apply early.
 - New accounts are created already confirmed, so the sign-in page works for them even with public sign-ups off.
 - Local checks: 54 in `supabase/tests/test.py`.

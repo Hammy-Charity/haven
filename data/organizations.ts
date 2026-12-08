@@ -15,7 +15,7 @@ export type OrgType =
 
 export type ImpactUpdate = {
   id?: string; // database id (Supabase)
-  hidden?: boolean; // hidden from the public site by Haven
+  hidden?: boolean; // hidden from the public site by Givehall
   date: string; // YYYY-MM-DD
   title: string;
   body: string;
@@ -73,7 +73,7 @@ export const organizations: Organization[] = [
     summary:
       "Our first member and pilot partner. Their real name, story and photos will appear here once they are ready to share them.",
     story:
-      "This is where the pilot organization tells its story in its own words: who started it, the community it serves, and the work it does every week. Haven's first website template is being built alongside this team, so every feature is tested by people doing real work on the ground before anyone else uses it.",
+      "This is where the pilot organization tells its story in its own words: who started it, the community it serves, and the work it does every week. Givehall's first website template is being built alongside this team, so every feature is tested by people doing real work on the ground before anyone else uses it.",
     verifiedOn: "2026-11-20",
     isPilot: true,
     sample: true,
@@ -83,12 +83,12 @@ export const organizations: Organization[] = [
       {
         date: "2026-11-28",
         title: "Our website is being built",
-        body: "We have started work with Haven on our first website. Photos from our programmes will be added here as we take them.",
+        body: "We have started work with Givehall on our first website. Photos from our programmes will be added here as we take them.",
       },
       {
         date: "2026-11-20",
-        title: "Verified by Haven",
-        body: "Our application was reviewed and approved. We are Haven's first member organization.",
+        title: "Verified by Givehall",
+        body: "Our application was reviewed and approved. We are Givehall's first member organization.",
       },
     ],
   },

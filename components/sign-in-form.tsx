@@ -12,7 +12,7 @@ export function SignInForm() {
       <div className="border-y-[3px] border-ink py-6" role="status">
         <h2 className="text-[28px] font-semibold">Check your email.</h2>
         <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">
-          If that address belongs to a Haven member, a sign-in link is on its way. It works once and expires after an
+          If that address belongs to a Givehall member, a sign-in link is on its way. It works once and expires after an
           hour. Nothing arrived? Check your spam folder, or write to us.
         </p>
       </div>

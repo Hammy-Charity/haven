@@ -1,11 +1,12 @@
 // Central place for the platform's name and contact details.
-// "Haven" is a placeholder name: change it here and it updates everywhere.
+// Change the name here and it updates everywhere.
 export const site = {
-  name: "Haven",
-  tagline: "Free, verified websites for small nonprofits",
+  name: "Givehall",
+  tagline: "A home for every good mission",
+  promise: "Free, verified websites for charities, foundations and community groups",
   description:
-    "Haven gives small nonprofits, charities and community groups a free, verified website, with live impact updates and mobile money donations.",
-  email: "hello@haven.example", // placeholder address
+    "Givehall is a home for every good mission: free, verified websites for small charities, foundations, scholarship funds and community groups, with live impact updates and mobile money donations.",
+  email: "hello@givehall.org", // works once givehall.org is bought and email is set up
   nav: [
     { href: "/about", label: "About us" },
     { href: "/mission", label: "Mission & vision" },

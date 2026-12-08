@@ -35,8 +35,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     >
       {security.frozenAt && (
         <p role="alert" className="mb-10 border-l-4 border-primary bg-highlight px-4 py-3 text-[15px] text-highlight-foreground">
-          <strong>Your account is frozen while Haven checks it.</strong> You can look around, but nothing can be changed.
-          {security.frozenReason ? ` Reason: ${security.frozenReason}.` : ""} Contact Haven if you didn&apos;t expect this.
+          <strong>Your account is frozen while Givehall checks it.</strong> You can look around, but nothing can be changed.
+          {security.frozenReason ? ` Reason: ${security.frozenReason}.` : ""} Contact Givehall if you didn&apos;t expect this.
         </p>
       )}
       {children}

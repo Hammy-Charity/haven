@@ -1,5 +1,5 @@
 /*
-  Haven (placeholder name) theme: "Newsprint & Cardinal"
+  Givehall (placeholder name) theme: "Newsprint & Cardinal"
   Soft paper white, ink-black type, cardinal red as the one spot ink,
   and a highlighter yellow used sparingly for marks and notes.
   For Next.js + Tailwind CSS v4 + shadcn/ui.
@@ -34,7 +34,7 @@
   --input: #CFCBC2;
   --ring: #BA0C2F;
 
-  /* Haven-specific */
+  /* Givehall-specific */
   --ink: #141414;                   /* heavy rules, footer */
   --red-deep: #8A0A23;              /* hover on red */
   --highlight: #FFE066;             /* highlighter: tags, notes, selection */

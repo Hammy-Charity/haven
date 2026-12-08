@@ -51,13 +51,13 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
     await sendEmail({
       to: env.adminEmail,
       subject: `New application: ${a.org_name} (${a.city}, ${a.country})`,
-      text: `${a.org_name} applied to join Haven.\n\n${a.mission}\n\nContact: ${a.contact_name}, ${a.email}, ${a.phone}\n\nReview it in the admin area: /admin`,
-      html: `<p><strong>${esc(a.org_name)}</strong> (${esc(a.city)}, ${esc(a.country)}) applied to join Haven.</p><p>${esc(a.mission)}</p><p>Contact: ${esc(a.contact_name)}, ${esc(a.email)}, ${esc(a.phone)}</p><p>Review it in the admin area.</p>`,
+      text: `${a.org_name} applied to join Givehall.\n\n${a.mission}\n\nContact: ${a.contact_name}, ${a.email}, ${a.phone}\n\nReview it in the admin area: /admin`,
+      html: `<p><strong>${esc(a.org_name)}</strong> (${esc(a.city)}, ${esc(a.country)}) applied to join Givehall.</p><p>${esc(a.mission)}</p><p>Contact: ${esc(a.contact_name)}, ${esc(a.email)}, ${esc(a.phone)}</p><p>Review it in the admin area.</p>`,
     });
   }
   await sendEmail({
     to: a.email,
-    subject: "We received your application to Haven",
+    subject: "We received your application to Givehall",
     text: `Thank you for applying, ${a.contact_name}. A person on our team will read your application for ${a.org_name} and contact you by email or WhatsApp to arrange a short conversation.`,
   });
 

@@ -154,7 +154,7 @@ export function ApplyForm() {
             </label>
           ))}
         </div>
-        <Field id="heard" label="How did you hear about Haven?" hint="Optional">
+        <Field id="heard" label="How did you hear about Givehall?" hint="Optional">
           <Input id="heard" name="heard" />
         </Field>
       </fieldset>
@@ -163,7 +163,7 @@ export function ApplyForm() {
         <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed">
           <input type="checkbox" name="consent" required className="mt-1 size-5 shrink-0 accent-[var(--primary)]" />
           <span>
-            I confirm these details are true and I agree that Haven may contact me and check them as part of the review.
+            I confirm these details are true and I agree that Givehall may contact me and check them as part of the review.
             <span className="text-destructive" aria-hidden="true"> *</span>
           </span>
         </label>

@@ -9,7 +9,7 @@ export function VerifiedBadge({ className, label = "Verified" }: { className?: s
         "inline-flex items-center gap-1 border-[1.5px] border-primary px-1.5 py-px text-[12px] font-bold tracking-wide text-primary uppercase whitespace-nowrap",
         className,
       )}
-      title="Reviewed and approved by Haven"
+      title="Reviewed and approved by Givehall"
     >
       <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3">
         <path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" />
@@ -20,7 +20,7 @@ export function VerifiedBadge({ className, label = "Verified" }: { className?: s
 }
 
 /**
- * The rubber stamp: Haven's signature mark. Each member is approved by a person,
+ * The rubber stamp: Givehall's signature mark. Each member is approved by a person,
  * so the badge looks like something a person pressed onto paper.
  */
 export function VerifiedStamp({ className, date, animate = false }: { className?: string; date?: string; animate?: boolean }) {
@@ -29,7 +29,7 @@ export function VerifiedStamp({ className, date, animate = false }: { className?
     <svg
       viewBox="0 0 200 200"
       role="img"
-      aria-label={date ? `Verified by Haven, ${date}` : "Verified by Haven"}
+      aria-label={date ? `Verified by Givehall, ${date}` : "Verified by Givehall"}
       className={cn("text-primary", animate ? "animate-stamp" : "-rotate-9", className)}
     >
       <defs>

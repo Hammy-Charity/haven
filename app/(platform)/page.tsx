@@ -36,7 +36,7 @@ const features = [
   },
   {
     title: "Free, for real",
-    body: "Haven is funded by grants, partners and sponsors, never by the organizations it serves.",
+    body: "Givehall is funded by grants, partners and sponsors, never by the organizations it serves.",
   },
 ];
 
@@ -55,13 +55,13 @@ export default async function Home() {
       <Container className="pt-8 pb-14 sm:pt-12 sm:pb-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
           <div className="flex flex-col">
-            <Kicker>For small nonprofits, everywhere</Kicker>
+            <Kicker>Givehall · For charities, foundations and community groups</Kicker>
             <h1 className="mt-6 text-[52px] leading-[0.95] font-semibold tracking-[-0.035em] sm:text-[84px] lg:text-[96px]">
-              Good work deserves to be found.
+              A home for every good mission.
             </h1>
             <p className="mt-7 max-w-xl text-[19px] leading-relaxed text-muted-foreground">
-              Haven gives small charities, community groups and foundations a free, verified website, so the people who
-              want to help can find them, trust them and see what they do.
+              Givehall gives small charities, foundations, scholarship funds and community groups a free, verified website,
+              so the people who want to help can find them, trust them and see what they do.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link href="/apply" className={buttonVariants({ size: "lg" })}>Apply to join</Link>
@@ -94,7 +94,7 @@ export default async function Home() {
 
       {/* Why */}
       <Container className="pb-16 sm:pb-24">
-        <SectionHead label="Why Haven" title="Small organizations do big work. The internet rarely shows it." />
+        <SectionHead label="Why Givehall" title="Small organizations do big work. The internet rarely shows it." />
         <div className="mt-8 grid gap-8 md:ml-[232px] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12">
           <div className="space-y-4 text-[17px] leading-[1.7]">
             <p className="dropcap">
@@ -104,7 +104,7 @@ export default async function Home() {
             </p>
             <p>
               Without a credible place online, it is hard for donors, partners and volunteers to find them, and harder
-              still to trust them. Haven closes that gap, at no cost to the organizations themselves.
+              still to trust them. Givehall closes that gap, at no cost to the organizations themselves.
             </p>
           </div>
           <blockquote className="border-l-[3px] border-primary pl-5 font-display text-[28px] leading-[1.15] font-medium italic sm:text-[32px]">
@@ -178,7 +178,7 @@ export default async function Home() {
               {[
                 ["We checked who they are", "Registration or community references, the people in charge, and where they work."],
                 ["We spoke with them", "A real conversation with the team, not just a form."],
-                ["Donations go to them", "Money goes to the organization's own account. Haven never holds it."],
+                ["Donations go to them", "Money goes to the organization's own account. Givehall never holds it."],
               ].map(([t, d]) => (
                 <li key={t} className="grid gap-1 border-t border-border py-4 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-6">
                   <p className="font-semibold">{t}</p>

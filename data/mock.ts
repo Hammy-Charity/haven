@@ -181,18 +181,18 @@ export function sampleVisits(slug: string): { days: VisitDay[]; sources: Ranked[
   const org = getOrganization(slug);
   return {
     days,
-    sources: split(["WhatsApp", "Facebook", "Typed the address", "Google search", "Haven directory"], [38, 22, 17, 13, 10]),
+    sources: split(["WhatsApp", "Facebook", "Typed the address", "Google search", "Givehall directory"], [38, 22, 17, 13, 10]),
     countries: split([org?.country ?? "Home country", "United States", "United Kingdom", "Other"], [61, 17, 9, 13]),
   };
 }
 
-/* ---------- Haven team, member accounts, private details and activity (sample) ---------- */
+/* ---------- Givehall team, member accounts, private details and activity (sample) ---------- */
 
 export const sampleTeam: TeamMember[] = [
-  { userId: "demo-admin", name: "You", email: "you@haven.example", role: "owner", since: "2026-11-01" },
-  { userId: "t2", name: "Team member", email: "staff@haven.example", role: "staff", since: "2026-11-18" },
-  { userId: "t3", name: "Second volunteer", email: "volunteer2@haven.example", role: "volunteer", since: "2026-12-01", invited: true },
-  { userId: "t4", name: "Volunteer", email: "volunteer@haven.example", role: "volunteer", since: "2026-12-02" },
+  { userId: "demo-admin", name: "You", email: "you@givehall.example", role: "owner", since: "2026-11-01" },
+  { userId: "t2", name: "Team member", email: "staff@givehall.example", role: "staff", since: "2026-11-18" },
+  { userId: "t3", name: "Second volunteer", email: "volunteer2@givehall.example", role: "volunteer", since: "2026-12-01", invited: true },
+  { userId: "t4", name: "Volunteer", email: "volunteer@givehall.example", role: "volunteer", since: "2026-12-02" },
 ];
 
 export const sampleOrgAccounts: Record<string, OrgAccount[]> = {
@@ -232,7 +232,7 @@ export const sampleAudit: AuditEntry[] = [
   { id: "a8", at: "2026-12-03T10:00:00Z", actor: "Volunteer", action: "added a note to", target: "Bright Futures Children's Home" },
   { id: "a7", at: "2026-12-02T09:30:00Z", actor: "You", action: "published the site of", target: "Nkabom Girls' Education Fund", orgSlug: "nkabom-girls-fund" },
   { id: "a6", at: "2026-12-01T14:05:00Z", actor: "You", action: "approved and onboarded", target: "Nkabom Girls' Education Fund", orgSlug: "nkabom-girls-fund" },
-  { id: "a5", at: "2026-12-01T11:00:00Z", actor: "You", action: "added Second volunteer as volunteer to", target: "Haven team" },
+  { id: "a5", at: "2026-12-01T11:00:00Z", actor: "You", action: "added Second volunteer as volunteer to", target: "Givehall team" },
   { id: "a5b", at: "2026-12-04T09:20:00Z", actor: "Team member", action: "assigned Volunteer to research", target: "Amani Women's Tailoring Collective" },
   { id: "a5c", at: "2026-12-04T16:20:00Z", actor: "You", action: "let Team member approve", target: "Bright Futures Children's Home" },
   { id: "a4", at: "2026-11-28T12:00:00Z", actor: "You", action: "declined", target: "Quick Cash Help Fund" },

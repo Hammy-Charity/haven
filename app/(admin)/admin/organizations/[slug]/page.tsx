@@ -92,7 +92,7 @@ export default async function AdminOrgPage(props: PageProps<"/admin/organization
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-[13px] text-muted-foreground">Supporter details are personal data: use them only to run Haven, and never share them outside the team.</p>
+        <p className="mt-3 text-[13px] text-muted-foreground">Supporter details are personal data: use them only to run Givehall, and never share them outside the team.</p>
       </Panel>
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
@@ -147,7 +147,7 @@ export default async function AdminOrgPage(props: PageProps<"/admin/organization
             </Panel>
           )}
 
-          <Panel title="Private to the Haven team">
+          <Panel title="Private to the Givehall team">
             <dl className="space-y-3 text-[15px]">
               <div><dt className="text-muted-foreground">Payout account</dt><dd className="font-semibold">{priv?.payoutDetails ?? "Not recorded"}</dd></div>
               {priv?.payoutPending && (

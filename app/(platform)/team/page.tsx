@@ -10,15 +10,15 @@ export const metadata: Metadata = { title: "Team & volunteers" };
 export default function TeamPage() {
   return (
     <>
-      <PageIntro kicker="Team & volunteers" title="The people behind Haven.">
+      <PageIntro kicker="Team & volunteers" title="The people behind Givehall.">
         <p>
-          Haven is run by a small team and a growing circle of volunteers who give their time, skills and local
+          Givehall is run by a small team and a growing circle of volunteers who give their time, skills and local
           knowledge so that good organizations can be found.
         </p>
       </PageIntro>
 
       <Container className="pb-16 sm:pb-24">
-        <SectionHead label="Core team" title="Who runs Haven." />
+        <SectionHead label="Core team" title="Who runs Givehall." />
         <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 md:ml-[232px] lg:ml-0">
           {team.map((p, i) => (
             <article key={p.role}>
@@ -51,7 +51,7 @@ export default function TeamPage() {
 
           <div className="mt-14 md:ml-[232px]">
             <h3 className="text-[26px] font-semibold">Past volunteers</h3>
-            <p className="mt-1 text-[15px] text-muted-foreground">Thank you. Your work is part of everything Haven does.</p>
+            <p className="mt-1 text-[15px] text-muted-foreground">Thank you. Your work is part of everything Givehall does.</p>
             <ul className="mt-5 border-b border-border">
               {pastVolunteers.map((v, i) => (
                 <li key={i} className="grid gap-1 border-t border-border py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_120px] sm:items-baseline sm:gap-6">

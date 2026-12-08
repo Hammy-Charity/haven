@@ -59,7 +59,7 @@ export async function saveSettings(_prev: ActionState, form: FormData): Promise<
     contact: { email: s(form, "email", 200), phone: s(form, "phone", 40), whatsapp: s(form, "whatsapp", 40), address: s(form, "address", 300) },
     template: s(form, "template", 40) || "newsprint",
     custom_domain: customDomain || null,
-    // A database trigger marks a new or changed domain "pending" until Haven checks it.
+    // A database trigger marks a new or changed domain "pending" until Givehall checks it.
   }).eq("id", id);
   if (error) return { message: frozenOr(error, "Could not save your changes.") };
   revalidatePath("/dashboard/settings");
@@ -68,7 +68,7 @@ export async function saveSettings(_prev: ActionState, form: FormData): Promise<
 
 /* ------------------------------------------------------------ people and account safety */
 
-const FROZEN = "Your account is frozen while Haven checks it, so changes are switched off. Contact Haven if you didn't expect this.";
+const FROZEN = "Your account is frozen while Givehall checks it, so changes are switched off. Contact Givehall if you didn't expect this.";
 function frozenOr(error: { message?: string; code?: string }, fallback: string) {
   return /frozen/i.test(error.message ?? "") || error.code === "42501" ? FROZEN : fallback;
 }
@@ -82,12 +82,12 @@ async function myOrg() {
   return { me, org: org as { id: string; name: string; frozen_at: string | null } | null, isMain: mine?.role === "main" };
 }
 
-/** Emails everyone at the organization, and Haven's owners and staff, about an account change. */
+/** Emails everyone at the organization, and Givehall's owners and staff, about an account change. */
 async function securityNotice(orgId: string, orgName: string, what: string, extraTo: string[] = []) {
   const team = (await listTeam({ asServer: true })).filter((t) => t.role !== "volunteer").map((t) => t.email);
   const to = [...new Set([...(await orgEmails(orgId)), ...extraTo, ...team].filter(Boolean))];
-  const text = `${what}\n\nIf this wasn't expected, reply to this email or contact Haven straight away, and we will freeze the account while we check.\n\nDashboard: ${platformUrl("/dashboard")}`;
-  await Promise.all(to.map((addr) => sendEmail({ to: addr, subject: `Account change at ${orgName} on Haven`, text })));
+  const text = `${what}\n\nIf this wasn't expected, reply to this email or contact Givehall straight away, and we will freeze the account while we check.\n\nDashboard: ${platformUrl("/dashboard")}`;
+  await Promise.all(to.map((addr) => sendEmail({ to: addr, subject: `Account change at ${orgName} on Givehall`, text })));
 }
 
 export async function invitePerson(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -110,8 +110,8 @@ export async function invitePerson(_prev: ActionState, form: FormData): Promise<
   if (error) return { message: error.code === "23505" ? "They can already sign in." : `Could not add them: ${error.message}` };
   await sendEmail({
     to: email,
-    subject: `You can now sign in for ${org.name} on Haven`,
-    text: `${me.email} added you to ${org.name}'s Haven dashboard as ${title}.\n\nSign in: ${acct.url}\n\nThis link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.`,
+    subject: `You can now sign in for ${org.name} on Givehall`,
+    text: `${me.email} added you to ${org.name}'s Givehall dashboard as ${title}.\n\nSign in: ${acct.url}\n\nThis link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.`,
   });
   await securityNotice(org.id, org.name, `${me.email} added ${email} (${title}) as someone who can sign in for ${org.name}.`);
   revalidatePath("/dashboard/people");
@@ -130,7 +130,7 @@ export async function removePerson(_prev: ActionState, form: FormData): Promise<
   const { data: row } = await service.from("org_members").select("email").eq("org_id", org.id).eq("user_id", userId).maybeSingle();
   if (!row) return { message: "They are not on your list." };
   const { count } = await service.from("org_members").select("user_id", { count: "exact", head: true }).eq("org_id", org.id);
-  if ((count ?? 0) <= 1) return { message: "You're the only person who can sign in. Add someone else first, or contact Haven." };
+  if ((count ?? 0) <= 1) return { message: "You're the only person who can sign in. Add someone else first, or contact Givehall." };
   const done = await removeFromOrg(org.id, userId);
   if (done.error) return { message: "Could not remove them." };
   await securityNotice(org.id, org.name, `${me.email} removed ${row.email ?? "a person"} from ${org.name}'s sign-ins.`, row.email ? [row.email] : []);
@@ -176,7 +176,7 @@ export async function cancelPayoutChange(_prev: ActionState, _form: FormData): P
   if (!org) return { message: "We couldn't find your organization." };
   const sb = await createClient();
   const { error } = await sb.from("organizations").update({ payout_pending: null }).eq("id", org.id);
-  if (error) return { message: frozenOr(error, "Could not cancel it. Contact Haven.") };
+  if (error) return { message: frozenOr(error, "Could not cancel it. Contact Givehall.") };
   await securityNotice(org.id, org.name, `${me.email} cancelled the pending change to ${org.name}'s payout account. Nothing was changed.`);
   revalidatePath("/dashboard/settings");
   return { ok: true, message: "Cancelled. Your payout account stays as it was." };

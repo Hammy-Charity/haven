@@ -1,7 +1,7 @@
 import type { AdminRole, Application } from "@/lib/types";
 
 /**
- * What each Haven team role may do. Organizations are not on the team: they sign in to
+ * What each Givehall team role may do. Organizations are not on the team: they sign in to
  * their own dashboard. The database enforces the same rules
  * (supabase/migrations/0003_roles_and_assignments.sql), so they hold outside this app too.
  */
@@ -18,7 +18,7 @@ const rules = {
   assignVolunteers: ["owner", "staff"],
   /** Choose which staff may approve which organizations. */
   delegateApproval: ["owner"],
-  /** Add or remove people on the Haven team and change roles. */
+  /** Add or remove people on the Givehall team and change roles. */
   manageTeam: ["owner"],
 } satisfies Record<string, AdminRole[]>;
 

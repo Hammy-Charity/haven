@@ -51,7 +51,7 @@ export default async function PeoplePage() {
         <Panel title="Lost access to an email?">
           <div className="space-y-3 text-[15px] leading-relaxed text-muted-foreground">
             <p>If someone&apos;s email is lost or hacked, your main contact can remove it here straight away and add a new one.</p>
-            <p>If you can&apos;t do that, contact Haven. We&apos;ll freeze your account so nothing can be changed, check who you are, then move your sign-in to a new email.</p>
+            <p>If you can&apos;t do that, contact Givehall. We&apos;ll freeze your account so nothing can be changed, check who you are, then move your sign-in to a new email.</p>
           </div>
         </Panel>
       </aside>

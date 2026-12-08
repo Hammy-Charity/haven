@@ -2,7 +2,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getSession } from "@/lib/auth";
 
-/** Layout for Haven's own pages (not the member organizations' websites). */
+/** Layout for Givehall's own pages (not the member organizations' websites). */
 export default async function PlatformLayout({ children }: { children: React.ReactNode }) {
   // Signed-in people keep their session while browsing; the header takes them back to their area.
   const me = await getSession();

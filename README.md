@@ -1,7 +1,7 @@
-# Haven: main website
+# Givehall: main website
 
 The platform's own public site: Home, About us, Mission & vision, Organizations (with a page per member) and the Apply to join form.
-"Haven" is a placeholder name; change it in `lib/site.ts`.
+"Givehall" is a placeholder name; change it in `lib/site.ts`.
 
 ## Run it
 
@@ -20,7 +20,7 @@ npm run build   # production build
 | Member organizations + impact updates | `data/organizations.ts` |
 | Apply form | `components/apply-form.tsx` |
 | Team & volunteers (placeholders) | `data/team.ts` |
-| Haven pages | `app/(platform)/` |
+| Givehall pages | `app/(platform)/` |
 | Member organization websites | `app/sites/[slug]/page.tsx`, routed by `proxy.ts` |
 | Web addresses | `lib/domains.ts` |
 | Member dashboard | `app/(member)/dashboard/` |
@@ -35,7 +35,7 @@ Organizations apply, you review and onboard them in `/admin`, and approved membe
 
 ## Member websites and domains
 
-Every approved organization gets its own website at `<name>.haven.example` (placeholder domain), and can connect a domain it owns later. See [docs/DOMAINS.md](docs/DOMAINS.md) for how it works and what to set up.
+Every approved organization gets its own website at `<name>.givehall.example` (placeholder domain), and can connect a domain it owns later. See [docs/DOMAINS.md](docs/DOMAINS.md) for how it works and what to set up.
 
 ## To do before launch
 

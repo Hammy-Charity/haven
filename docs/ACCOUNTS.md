@@ -11,7 +11,7 @@
 
 Their **dashboard** has: an overview, donations (by month, project and payment method, plus every gift), visitors (per day, where they came from and which countries), posting updates with a photo, site settings (story, contacts, template, own domain) and downloads (a supporter CSV and a printable grant report).
 
-## Admin control and the Haven team
+## Admin control and the Givehall team
 
 - **Overview** (`/admin`): totals across all members, every organization's money raised, gifts, visitors and last update in one table, and recent activity.
 - **Each organization** (`/admin/organizations/<slug>`): the same donation and visitor numbers the members see, plus supporter emails and a CSV export. You can also see and hide their updates, manage who can sign in for them, see their payout account and interview notes, edit any of their details, switch on their own domain and publish or pause their site.

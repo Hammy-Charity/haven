@@ -1,4 +1,4 @@
-// The people behind Haven: the core team, current volunteers and past volunteers.
+// The people behind Givehall: the core team, current volunteers and past volunteers.
 // Everything here is a PLACEHOLDER (`sample: true`) until real names, roles and
 // short bios are added. Photos go under /public/team/ later.
 
@@ -17,7 +17,7 @@ export const team: Person[] = [
     name: "Founder name",
     role: "Founder and director",
     location: "United States",
-    bio: "Started Haven to give small nonprofits the online presence their work deserves. Reviews every application and builds the platform.",
+    bio: "Started Givehall to give small nonprofits the online presence their work deserves. Reviews every application and builds the platform.",
     since: 2026,
     sample: true,
   },

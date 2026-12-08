@@ -15,7 +15,7 @@ export default function ApplyPage() {
     <>
       <PageIntro kicker="Apply to join" title="Tell us about your organization.">
         <p>
-          Joining Haven is free. Every application is read by a person, and approved organizations receive the Verified
+          Joining Givehall is free. Every application is read by a person, and approved organizations receive the Verified
           stamp and a website of their own.
         </p>
       </PageIntro>

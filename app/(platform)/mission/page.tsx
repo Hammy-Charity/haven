@@ -23,7 +23,7 @@ const roadmap = [
 export default function MissionPage() {
   return (
     <>
-      <PageIntro kicker="Mission & vision" title="Why Haven exists, and where we are going." />
+      <PageIntro kicker="Mission & vision" title="Why Givehall exists, and where we are going." />
 
       <section className="border-y-[3px] border-ink">
         <Container className="grid md:grid-cols-2">

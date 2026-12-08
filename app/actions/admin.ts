@@ -68,8 +68,8 @@ export async function declineApplication(_prev: ActionState, form: FormData): Pr
     const reason = s(form, "reason");
     await sendEmail({
       to: app.email,
-      subject: "Your application to Haven",
-      text: `Dear ${app.contactName},\n\nThank you for applying to Haven on behalf of ${app.orgName}. After reviewing your application we are not able to approve it at this time.${reason ? `\n\n${reason}` : ""}\n\nYou are welcome to apply again in the future.\n\nWith best wishes,\nHaven`,
+      subject: "Your application to Givehall",
+      text: `Dear ${app.contactName},\n\nThank you for applying to Givehall on behalf of ${app.orgName}. After reviewing your application we are not able to approve it at this time.${reason ? `\n\n${reason}` : ""}\n\nYou are welcome to apply again in the future.\n\nWith best wishes,\nGivehall`,
     });
   }
   await logAction(actor(admin), "declined", app.orgName);
@@ -169,7 +169,7 @@ export async function setAssignment(_prev: ActionState, form: FormData): Promise
   const app = await getApplication(s(form, "applicationId"));
   if (!app) return { message: "Application not found." };
   const person = (await listTeam()).find((t) => t.userId === userId);
-  if (!person) return { message: "That person isn't on the Haven team." };
+  if (!person) return { message: "That person isn't on the Givehall team." };
   if (!remove && kind === "volunteer" && person.role !== "volunteer") return { message: "Only volunteers are assigned to research. Staff can already see everything." };
   if (!remove && kind === "approver" && person.role !== "staff") return { message: "Only staff can be given approval. Owners can already approve." };
   if (isDemo) return { ok: true, message: DEMO_MSG };
@@ -256,9 +256,9 @@ export async function approveAndOnboard(_prev: ActionState, form: FormData): Pro
   const url = acct.url;
   const sent = await sendEmail({
     to: inviteEmail,
-    subject: `Welcome to Haven, ${name}`,
-    text: `You're approved! ${name} is now a verified member of Haven.\n\nSign in to your dashboard to add photos, your story and updates:\n${url}\n\nYour website address: https://${subdomain}.${rootDomain}\n\nThis link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.`,
-    html: `<p>You're approved! <strong>${esc(name)}</strong> is now a verified member of Haven.</p><p><a href="${url}">Sign in to your dashboard</a> to add photos, your story and updates.</p><p>Your website address: https://${esc(subdomain)}.${esc(rootDomain)}</p><p>This link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.</p>`,
+    subject: `Welcome to Givehall, ${name}`,
+    text: `You're approved! ${name} is now a verified member of Givehall.\n\nSign in to your dashboard to add photos, your story and updates:\n${url}\n\nYour website address: https://${subdomain}.${rootDomain}\n\nThis link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.`,
+    html: `<p>You're approved! <strong>${esc(name)}</strong> is now a verified member of Givehall.</p><p><a href="${url}">Sign in to your dashboard</a> to add photos, your story and updates.</p><p>Your website address: https://${esc(subdomain)}.${esc(rootDomain)}</p><p>This link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.</p>`,
   });
 
   await logAction(actor(admin), "approved and onboarded", name, org.slug, { subdomain, inviteEmail });
@@ -350,8 +350,8 @@ export async function inviteOrgAccount(_prev: ActionState, form: FormData): Prom
   if (role === "main") await service.from("org_members").update({ role: "member" }).eq("org_id", org.id).neq("user_id", acct.userId);
   await sendEmail({
     to: email,
-    subject: `Your sign-in for ${org.name} on Haven`,
-    text: `You can now sign in to ${org.name}'s Haven dashboard:\n${acct.url}\n\nThis link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.`,
+    subject: `Your sign-in for ${org.name} on Givehall`,
+    text: `You can now sign in to ${org.name}'s Givehall dashboard:\n${acct.url}\n\nThis link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.`,
   });
   await logAction(actor(admin), `gave a sign-in (${role === "main" ? "main contact" : title ?? "member"}) to ${email} at`, org.name, slug);
   revalidatePath(`/admin/organizations/${slug}`);
@@ -401,11 +401,11 @@ export async function replaceOrgEmail(_prev: ActionState, form: FormData): Promi
   if (old.role === "main") await service.from("org_members").update({ role: "member" }).eq("org_id", org.id).neq("user_id", acct.userId);
   await sendEmail({
     to: email,
-    subject: `Your new sign-in for ${org.name} on Haven`,
-    text: `Haven has moved your sign-in for ${org.name} to this email address.\n\nSign in: ${acct.url}\n\nNext time, sign in at ${platformUrl("/sign-in")} with this email address.`,
+    subject: `Your new sign-in for ${org.name} on Givehall`,
+    text: `Givehall has moved your sign-in for ${org.name} to this email address.\n\nSign in: ${acct.url}\n\nNext time, sign in at ${platformUrl("/sign-in")} with this email address.`,
   });
   for (const to of await orgEmails(org.id)) {
-    if (to !== email) await sendEmail({ to, subject: `Account change at ${org.name} on Haven`, text: `Haven replaced the sign-in ${old.email ?? "of one of your people"} with ${email}, after checking who they are. The old email can no longer sign in.` });
+    if (to !== email) await sendEmail({ to, subject: `Account change at ${org.name} on Givehall`, text: `Givehall replaced the sign-in ${old.email ?? "of one of your people"} with ${email}, after checking who they are. The old email can no longer sign in.` });
   }
   await logAction(actor(admin), `replaced the sign-in ${old.email ?? oldUserId} with ${email} at`, org.name, slug);
   revalidatePath(`/admin/organizations/${slug}`);
@@ -450,11 +450,11 @@ export async function decidePayoutChange(_prev: ActionState, form: FormData): Pr
   return { ok: true, message: apply ? "Applied. The new payout account is in use." : "Cancelled. The payout account stays as it was." };
 }
 
-/* ------------------------------------------------------------ Haven team */
+/* ------------------------------------------------------------ Givehall team */
 
 export async function inviteTeammate(_prev: ActionState, form: FormData): Promise<ActionState> {
   const me = await requireAdmin();
-  if (me.role !== "owner") return { message: "Only owners can add people to the Haven team." };
+  if (me.role !== "owner") return { message: "Only owners can add people to the Givehall team." };
   const email = s(form, "email", 200).toLowerCase();
   const name = s(form, "name", 100);
   const role = s(form, "role");
@@ -468,8 +468,8 @@ export async function inviteTeammate(_prev: ActionState, form: FormData): Promis
   const { error } = await service.from("admins").upsert({ user_id: acct.userId, role, name, email });
   if (error) return { message: "Could not add them to the team." };
   const url = acct.url;
-  await sendEmail({ to: email, subject: "You've been added to the Haven team", text: `${me.name} added you to the Haven team as ${roleLabel[role as AdminRole].toLowerCase()}.\n\nSign in: ${url}` });
-  await logAction(actor(me), `added ${name} as ${roleLabel[role as AdminRole].toLowerCase()} to`, "Haven team");
+  await sendEmail({ to: email, subject: "You've been added to the Givehall team", text: `${me.name} added you to the Givehall team as ${roleLabel[role as AdminRole].toLowerCase()}.\n\nSign in: ${url}` });
+  await logAction(actor(me), `added ${name} as ${roleLabel[role as AdminRole].toLowerCase()} to`, "Givehall team");
   revalidatePath("/admin/team");
   return { ok: true, message: `${name} was added and emailed a sign-in link.` };
 }
@@ -487,7 +487,7 @@ export async function changeTeammate(_prev: ActionState, form: FormData): Promis
     ? await sb.from("admins").delete().eq("user_id", userId)
     : await sb.from("admins").update({ role }).eq("user_id", userId);
   if (error) return { message: "Could not change their access." };
-  await logAction(actor(me), role === "remove" ? `removed ${s(form, "name")} from` : `made ${s(form, "name")} ${roleLabel[role as AdminRole].toLowerCase()} in`, "Haven team");
+  await logAction(actor(me), role === "remove" ? `removed ${s(form, "name")} from` : `made ${s(form, "name")} ${roleLabel[role as AdminRole].toLowerCase()} in`, "Givehall team");
   revalidatePath("/admin/team");
   return { ok: true, message: role === "remove" ? "Removed from the team." : "Role updated." };
 }

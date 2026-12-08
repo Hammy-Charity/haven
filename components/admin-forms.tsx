@@ -112,7 +112,7 @@ function OnboardFields({ app, rootDomain }: { app: Application; rootDomain: stri
     </fieldset>
 
     <div className="space-y-2">
-      <Label htmlFor="o-notes" className="block">Interview notes <span className="font-normal text-muted-foreground">(private to Haven)</span></Label>
+      <Label htmlFor="o-notes" className="block">Interview notes <span className="font-normal text-muted-foreground">(private to Givehall)</span></Label>
       <Textarea id="o-notes" name="interviewNotes" defaultValue={d.interviewNotes} className="min-h-24" placeholder="Who you spoke with, what you checked, anything to follow up." />
     </div>
 
@@ -410,7 +410,7 @@ export function RemoveOrgAccountForm({ slug, userId, email }: { slug: string; us
   );
 }
 
-/* ---------------- Haven team ---------------- */
+/* ---------------- Givehall team ---------------- */
 
 export function InviteTeammateForm() {
   const [state, action, pending] = useActionState<ActionState, FormData>(inviteTeammate, {});

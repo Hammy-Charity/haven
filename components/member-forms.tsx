@@ -50,7 +50,7 @@ export function SettingsForm({ defaults }: { defaults: SettingsDefaults }) {
         <legend className="rule-heavy w-full pt-3 font-display text-[24px] font-semibold">Your story</legend>
         <div className="space-y-2">
           <Label htmlFor="s-summary" className="block">One-sentence summary</Label>
-          <p className="text-sm text-muted-foreground">Shown in the Haven directory and at the top of your site.</p>
+          <p className="text-sm text-muted-foreground">Shown in the Givehall directory and at the top of your site.</p>
           <Textarea id="s-summary" name="summary" maxLength={400} defaultValue={defaults.summary} className="min-h-20" />
         </div>
         <div className="space-y-2">

@@ -99,7 +99,7 @@ export default async function OrganizationPage(props: PageProps<"/organizations/
             <div className="flex items-center gap-5 border-y-[3px] border-ink py-5">
               <VerifiedStamp className="size-24 shrink-0" />
               <p className="text-[15px] leading-relaxed">
-                <strong>Verified by Haven</strong> on {formatDate(org.verifiedOn)}. A person reviewed this organization
+                <strong>Verified by Givehall</strong> on {formatDate(org.verifiedOn)}. A person reviewed this organization
                 and spoke with its team before approving it.
               </p>
             </div>

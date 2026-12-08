@@ -27,12 +27,12 @@ const beliefs = [
 
 const faqs = [
   {
-    q: "Is Haven really free?",
+    q: "Is Givehall really free?",
     a: "Yes. Member organizations pay nothing to join, nothing per month and nothing on donations from us. Payment providers may charge their own small transaction fees, which we will always show clearly.",
   },
   {
-    q: "How is Haven funded?",
-    a: "Through grants, partnerships, sponsorships and donated technology support. We will never fund Haven by charging the organizations we exist to serve.",
+    q: "How is Givehall funded?",
+    a: "Through grants, partnerships, sponsorships and donated technology support. We will never fund Givehall by charging the organizations we exist to serve.",
   },
   {
     q: "Who can join?",
@@ -44,11 +44,11 @@ const faqs = [
   },
   {
     q: "What web address will our website have?",
-    a: "Yes. Every member gets a free address such as yourname.haven.example the day it is approved. If you already own a domain, or buy one later, we help you connect it and it becomes your main address. The free one keeps working too, and the domain always stays in your name.",
+    a: "Yes. Every member gets a free address such as yourname.givehall.example the day it is approved. If you already own a domain, or buy one later, we help you connect it and it becomes your main address. The free one keeps working too, and the domain always stays in your name.",
   },
   {
     q: "Where does donated money go?",
-    a: "Straight to your organization's own mobile money or bank account. Haven never holds donations. Online giving is being piloted with our first member before it opens to everyone.",
+    a: "Straight to your organization's own mobile money or bank account. Givehall never holds donations. Online giving is being piloted with our first member before it opens to everyone.",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function AboutPage() {
     <>
       <PageIntro kicker="About us" title="We help small nonprofits become visible, credible and connected.">
         <p>
-          Haven is a platform that gives charities, foundations and community groups a free, verified website and simple
+          Givehall is a platform that gives charities, foundations and community groups a free, verified website and simple
           tools to share their impact and receive support.
         </p>
       </PageIntro>
@@ -76,7 +76,7 @@ export default function AboutPage() {
               nothing credible comes up, they move on, and the people the organization serves lose out.
             </p>
             <p>
-              Haven was started to fix that. Instead of every organization paying for its own website, we build and
+              Givehall was started to fix that. Instead of every organization paying for its own website, we build and
               maintain one shared platform that gives each of them a professional site of their own, for free. We begin
               with one pilot organization in Uganda, building and testing every feature alongside the people who will
               use it, before opening our doors more widely.
@@ -108,7 +108,7 @@ export default function AboutPage() {
       <Container className="pt-16 sm:pt-24">
         <SectionHead label="Who we are" title="A small team and a circle of volunteers.">
           <p>
-            Haven is run by a small core team, with volunteers who photograph, translate, verify applicants and build
+            Givehall is run by a small core team, with volunteers who photograph, translate, verify applicants and build
             the platform.
           </p>
         </SectionHead>

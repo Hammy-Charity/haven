@@ -60,5 +60,5 @@ export const PAYOUT_HOLD_HOURS = 48;
 export const MAX_ORG_PEOPLE = 5;
 export const orgTitles = ["President", "Vice president", "Secretary", "Treasurer", "Director", "Coordinator", "Board member", "Volunteer"];
 export type AuditEntry = { id: string; at: string; actor: string; action: string; target?: string; orgSlug?: string };
-/** Private details only the Haven team sees. */
+/** Private details only the Givehall team sees. */
 export type OrgPrivate = OrgSecurity & { status: "onboarding" | "live" | "paused"; interviewNotes?: string; applicationId?: string; hiddenUpdates: string[] };

@@ -67,14 +67,14 @@ export default async function SettingsPage() {
             !security.frozenAt && (
               <div className="mt-4 space-y-3">
                 <p className="text-[14px] text-muted-foreground">
-                  To protect your donations, a new account only takes effect after {PAYOUT_HOLD_HOURS} hours, and everyone at your organization and Haven is emailed first.
+                  To protect your donations, a new account only takes effect after {PAYOUT_HOLD_HOURS} hours, and everyone at your organization and Givehall is emailed first.
                 </p>
                 <PayoutRequestForm />
               </div>
             )
           )}
         </Panel>
-        <Panel title="What only Haven can change">
+        <Panel title="What only Givehall can change">
           <p className="text-[15px] leading-relaxed text-muted-foreground">
             Your organization&apos;s name, your free address and your Verified status. Write to us if any of these need
             to change.

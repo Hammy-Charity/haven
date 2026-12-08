@@ -24,7 +24,7 @@ export async function accountWithSignInLink(email: string, next: string) {
 
 /**
  * Takes away an account's access to an organization. If the person has no other
- * role on Haven, the account itself is deleted, which also signs it out everywhere.
+ * role on Givehall, the account itself is deleted, which also signs it out everywhere.
  */
 export async function removeFromOrg(orgId: string, userId: string) {
   const service = createAdminClient();

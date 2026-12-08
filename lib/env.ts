@@ -7,7 +7,7 @@ export const env = {
   /** Server only. Needed to create member accounts and send invites. Never expose to the browser. */
   supabaseSecret: process.env.SUPABASE_SECRET_KEY ?? "",
   resendKey: process.env.RESEND_API_KEY ?? "",
-  emailFrom: process.env.EMAIL_FROM ?? "Haven <hello@haven.example>",
+  emailFrom: process.env.EMAIL_FROM ?? "Givehall <hello@givehall.example>",
   /** Where new-application alerts go (your inbox). */
   adminEmail: process.env.ADMIN_EMAIL ?? "",
 };

@@ -16,9 +16,9 @@ export const DEMO_COOKIE = "haven_demo_session";
 export async function getSession(): Promise<Session | null> {
   if (isDemo) {
     const value = (await cookies()).get(DEMO_COOKIE)?.value;
-    if (value === "admin") return { kind: "admin", email: "you@haven.example", userId: "demo-admin", role: "owner", name: "You" };
-    if (value === "admin:staff") return { kind: "admin", email: "staff@haven.example", userId: "t2", role: "staff", name: "Team member" };
-    if (value === "admin:volunteer") return { kind: "admin", email: "volunteer@haven.example", userId: "t4", role: "volunteer", name: "Volunteer" };
+    if (value === "admin") return { kind: "admin", email: "you@givehall.example", userId: "demo-admin", role: "owner", name: "You" };
+    if (value === "admin:staff") return { kind: "admin", email: "staff@givehall.example", userId: "t2", role: "staff", name: "Team member" };
+    if (value === "admin:volunteer") return { kind: "admin", email: "volunteer@givehall.example", userId: "t4", role: "volunteer", name: "Volunteer" };
     if (value?.startsWith("member:")) {
       return { kind: "member", email: "team@member.example", userId: "demo-member", orgSlug: value.slice(7) };
     }
@@ -61,7 +61,7 @@ export async function requireAdmin() {
 
 export async function requireOwner() {
   const s = await requireAdmin();
-  if (s.role !== "owner") throw new Error("Only owners can manage the Haven team.");
+  if (s.role !== "owner") throw new Error("Only owners can manage the Givehall team.");
   return s;
 }
 

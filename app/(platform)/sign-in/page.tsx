@@ -23,7 +23,7 @@ export default async function SignInPage(props: PageProps<"/sign-in">) {
         <h1 className="mt-5 text-[42px] leading-[1.02] font-semibold tracking-[-0.025em] sm:text-[56px]">Welcome back.</h1>
         <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-muted-foreground">
           Sign in to see your donations and visitors, post updates and edit your website. No password needed: we email
-          you a link. The Haven team signs in here too, and we take each person to the right place.
+          you a link. The Givehall team signs in here too, and we take each person to the right place.
         </p>
         {linkError && (
           <p className="mt-6 border-l-[3px] border-primary pl-3 text-[15px] text-primary">
@@ -55,7 +55,7 @@ export default async function SignInPage(props: PageProps<"/sign-in">) {
                   {o.name} <span aria-hidden="true">→</span>
                 </button>
               ))}
-              <p className="mt-3 text-[14px] font-semibold">Or the Haven team as:</p>
+              <p className="mt-3 text-[14px] font-semibold">Or the Givehall team as:</p>
               {[["admin", "Owner (you)"], ["admin:staff", "Staff member"], ["admin:volunteer", "Volunteer"]].map(([v, label]) => (
                 <button key={v} name="as" value={v} className="flex h-11 items-center justify-between bg-[#141414] px-4 text-left text-[15px] font-semibold text-white hover:bg-primary">
                   {label} <span aria-hidden="true">→</span>

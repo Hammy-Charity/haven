@@ -4,15 +4,15 @@
 
 | Address | What opens | Where in the code |
 | --- | --- | --- |
-| `haven.example`, `www.haven.example` | Haven's own site | `app/(platform)/` |
-| `tumaini.haven.example` | Tumaini's website | `proxy.ts` rewrites to `app/sites/[slug]` |
+| `givehall.example`, `www.givehall.example` | Givehall's own site | `app/(platform)/` |
+| `tumaini.givehall.example` | Tumaini's website | `proxy.ts` rewrites to `app/sites/[slug]` |
 | `nkabomfund.example` (the org's own domain, once `status: "active"`) | Nkabom's website | same |
-| an unknown `something.haven.example` | "We couldn't find that page" | `app/not-found.tsx` |
+| an unknown `something.givehall.example` | "We couldn't find that page" | `app/not-found.tsx` |
 
 - Each organization in `data/organizations.ts` has a `subdomain` (free address) and an optional `customDomain` (`pending` until it is connected, then `active`).
 - `lib/domains.ts` holds the root domain, the reserved names nobody can take (`www`, `admin`, `api`, ...) and the rules for valid addresses.
 - The Apply form asks for a preferred address and whether the organization already owns a domain.
-- `haven.example` is a placeholder. Set `NEXT_PUBLIC_ROOT_DOMAIN` to the real domain.
+- `givehall.example` is a placeholder. Set `NEXT_PUBLIC_ROOT_DOMAIN` to the real domain.
 
 **Try it locally:** run with `NEXT_PUBLIC_ROOT_DOMAIN=localhost:3000 npm run dev`, then open `http://tumaini.localhost:3000`. You can also open any site directly at `/sites/<slug>`.
 

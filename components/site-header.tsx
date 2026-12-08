@@ -19,7 +19,7 @@ export function SiteHeader({ account }: { account?: { href: string; label: strin
     <header className="sticky top-0 z-40 bg-background">
       <div className="hidden border-b border-border md:block">
         <div className="mx-auto flex h-9 max-w-6xl items-center justify-between px-6 text-[13px] text-muted-foreground">
-          <p>{site.tagline}. Approved by people, free for good.</p>
+          <p>{site.name}: {site.tagline.toLowerCase()}. {site.promise}.</p>
           <div className="flex items-center gap-5">
             <Link href="/apply" className="font-semibold text-primary hover:underline">
               Applications are open →

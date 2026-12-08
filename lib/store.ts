@@ -102,7 +102,7 @@ export async function getSiteOrg(key: string): Promise<Organization | null> {
 }
 
 /**
- * A site that isn't public yet, for its own members and the Haven team (row level
+ * A site that isn't public yet, for its own members and the Givehall team (row level
  * security decides who can read it). Returns null for everyone else.
  */
 export async function getSitePreview(key: string): Promise<Organization | null> {
@@ -222,7 +222,7 @@ export async function getVisits(org: Organization): Promise<{ days: VisitDay[]; 
 
 /* ------------------------------------------------------------ admin oversight */
 
-/** Private details of an organization that only the Haven team sees. */
+/** Private details of an organization that only the Givehall team sees. */
 export async function getOrgPrivate(slug: string): Promise<OrgPrivate | null> {
   if (isDemo) return sampleOrgPrivate[slug] ?? { status: "live", hiddenUpdates: [] };
   const sb = await createClient();

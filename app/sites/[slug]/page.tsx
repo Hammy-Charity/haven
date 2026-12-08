@@ -11,7 +11,7 @@ import { formatDate } from "@/lib/utils";
 
 /**
  * A member organization's own website, served at its web address
- * (e.g. tumaini.haven.example) by proxy.ts. Same newspaper style as Haven,
+ * (e.g. tumaini.givehall.example) by proxy.ts. Same newspaper style as Givehall,
  * but the organization is the masthead. One page, light enough for any phone.
  */
 export async function generateMetadata(props: PageProps<"/sites/[slug]">): Promise<Metadata> {
@@ -38,10 +38,10 @@ export default async function OrgWebsite(props: PageProps<"/sites/[slug]">) {
     <>
       {preview && (
         <p className="bg-highlight px-4 py-2 text-center text-[13px] font-semibold text-highlight-foreground">
-          Preview: only you and the Haven team can see this. It goes public when Haven publishes it.
+          Preview: only you and the Givehall team can see this. It goes public when Givehall publishes it.
         </p>
       )}
-      {/* Thin Haven strip: the trust signal on every member site */}
+      {/* Thin Givehall strip: the trust signal on every member site */}
       <div className="border-b border-border bg-secondary">
         <Container className="flex h-10 items-center justify-between gap-3 text-[13px]">
           <a href={profile} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">

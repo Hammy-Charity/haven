@@ -70,7 +70,7 @@ export default async function ReportPage() {
           </section>
         </div>
         <footer className="mt-8 border-t border-[#E3E0D9] pt-3 text-[12px]">
-          Website: {siteHost(org)} · Verified by Haven on {formatDate(org.verifiedOn)} · Check this organization at {platformUrl(`/organizations/${org.slug}`).replace(/^https?:\/\//, "")}
+          Website: {siteHost(org)} · Verified by Givehall on {formatDate(org.verifiedOn)} · Check this organization at {platformUrl(`/organizations/${org.slug}`).replace(/^https?:\/\//, "")}
         </footer>
       </article>
     </div>

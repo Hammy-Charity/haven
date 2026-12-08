@@ -18,7 +18,7 @@ export default async function TeamPage() {
   return (
     <div className="space-y-12">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <Panel title={`The Haven team (${team.length})`}>
+        <Panel title={`The Givehall team (${team.length})`}>
           <ul>
             {team.map((t) => (
               <li key={t.userId} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border py-3">
