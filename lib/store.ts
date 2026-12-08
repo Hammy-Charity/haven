@@ -101,6 +101,18 @@ export async function getSiteOrg(key: string): Promise<Organization | null> {
   return data ? publicFromRow(data) : null;
 }
 
+/**
+ * A site that isn't public yet, for its own members and the Haven team (row level
+ * security decides who can read it). Returns null for everyone else.
+ */
+export async function getSitePreview(key: string): Promise<Organization | null> {
+  const k = decodeURIComponent(key).toLowerCase();
+  if (isDemo || !/^[a-z0-9-]{1,80}$/.test(k)) return null;
+  const sb = await createClient();
+  const { data } = await sb.from("organizations").select(PUBLIC_COLUMNS).or(`subdomain.eq.${k},slug.eq.${k}`).limit(1).maybeSingle();
+  return data ? publicFromRow(data) : null;
+}
+
 /* ------------------------------------------------------------ applications */
 
 export async function listApplications(): Promise<Application[]> {

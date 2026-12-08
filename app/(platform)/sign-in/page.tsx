@@ -5,11 +5,15 @@ import { Container, Kicker } from "@/components/section";
 import { SignInForm } from "@/components/sign-in-form";
 import { organizations } from "@/data/organizations";
 import { isDemo } from "@/lib/env";
+import { redirect } from "next/navigation";
+import { getSession } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Member sign in", robots: { index: false } };
 
 export default async function SignInPage(props: PageProps<"/sign-in">) {
   const sp = await props.searchParams;
+  const me = await getSession();
+  if (me) redirect(me.kind === "admin" ? "/admin" : "/dashboard");
   const linkError = sp.error === "link";
 
   return (

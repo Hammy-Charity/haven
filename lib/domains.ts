@@ -30,13 +30,18 @@ export function subdomainHost(org: Organization) {
   return `${org.subdomain}.${rootDomain}`;
 }
 
+/** Default hosting addresses (like havenike.netlify.app) can't give each organization a subdomain. */
+export const subdomainsWork = !/\.(netlify|vercel)\.app$/.test(rootHostname) && rootHostname !== "haven.example";
+
 /** The address to show and link to: their own domain once active, otherwise the free one. */
 export function siteHost(org: Organization) {
-  return org.customDomain?.status === "active" ? org.customDomain.host : subdomainHost(org);
+  if (org.customDomain?.status === "active") return org.customDomain.host;
+  return subdomainsWork ? subdomainHost(org) : `${rootDomain}/sites/${org.slug}`;
 }
 
 export function siteUrl(org: Organization) {
-  return `${protocol}://${siteHost(org)}`;
+  if (org.customDomain?.status === "active") return `${protocol}://${org.customDomain.host}`;
+  return subdomainsWork ? `${protocol}://${subdomainHost(org)}` : platformUrl(`/sites/${org.slug}`);
 }
 
 export function platformUrl(path = "/") {

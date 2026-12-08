@@ -1,7 +1,7 @@
 import { Panel } from "@/components/app-shell";
 import { CancelPayoutForm, PayoutRequestForm, SettingsForm } from "@/components/member-forms";
 import { requireMember } from "@/lib/auth";
-import { siteUrl, subdomainHost } from "@/lib/domains";
+import { siteUrl, subdomainHost, subdomainsWork, siteHost } from "@/lib/domains";
 import { getOrg, getOrgSecurity } from "@/lib/store";
 import { PAYOUT_HOLD_HOURS } from "@/lib/types";
 
@@ -32,7 +32,7 @@ export default async function SettingsPage() {
           <dl className="space-y-3 text-[15px]">
             <div>
               <dt className="text-muted-foreground">Free address (always works)</dt>
-              <dd className="font-semibold break-all">{subdomainHost(org)}</dd>
+              <dd className="font-semibold break-all">{subdomainsWork ? subdomainHost(org) : siteHost(org)}</dd>
             </div>
             <div>
               <dt className="text-muted-foreground">Your own domain</dt>

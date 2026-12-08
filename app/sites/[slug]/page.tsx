@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Figure } from "@/components/print-picture";
 import { Container, Kicker, SampleNote } from "@/components/section";
 import { VerifiedStamp } from "@/components/verified-badge";
-import { getSiteOrg } from "@/lib/store";
+import { getSiteOrg, getSitePreview } from "@/lib/store";
+import { getSession } from "@/lib/auth";
 import { platformUrl, siteHost } from "@/lib/domains";
 import { site } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
@@ -23,13 +24,23 @@ export async function generateMetadata(props: PageProps<"/sites/[slug]">): Promi
 
 export default async function OrgWebsite(props: PageProps<"/sites/[slug]">) {
   const { slug } = await props.params;
-  const org = await getSiteOrg(slug);
+  let org = await getSiteOrg(slug);
+  let preview = false;
+  if (!org && (await getSession())) {
+    org = await getSitePreview(slug);
+    preview = !!org;
+  }
   if (!org) notFound();
 
   const profile = platformUrl(`/organizations/${org.slug}`);
 
   return (
     <>
+      {preview && (
+        <p className="bg-highlight px-4 py-2 text-center text-[13px] font-semibold text-highlight-foreground">
+          Preview: only you and the Haven team can see this. It goes public when Haven publishes it.
+        </p>
+      )}
       {/* Thin Haven strip: the trust signal on every member site */}
       <div className="border-b border-border bg-secondary">
         <Container className="flex h-10 items-center justify-between gap-3 text-[13px]">

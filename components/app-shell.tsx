@@ -30,7 +30,7 @@ export function AppShell({
         </p>
       )}
       <header className="border-b-[3px] border-ink print:hidden">
-        <Container className="flex h-14 items-center justify-between gap-4">
+        <Container className="flex h-14 items-center justify-between gap-4 lg:max-w-7xl">
           <Link href="/" className="flex items-baseline gap-3">
             <Logo className="text-[24px]" />
             <span className="hidden text-[13px] font-bold text-primary sm:inline">{label}</span>
@@ -42,17 +42,22 @@ export function AppShell({
             </form>
           </div>
         </Container>
-        <Container className="pt-6 pb-1">
-          <h1 className="text-[30px] leading-tight font-semibold tracking-[-0.02em] sm:text-[40px]">{title}</h1>
-          {meta && <div className="mt-1 text-[14px] text-muted-foreground">{meta}</div>}
-        </Container>
-        <Container>
-          <NavTabs items={nav} />
-        </Container>
       </header>
-      <main id="main" className="flex-1">
-        <Container className="py-8 sm:py-10">{children}</Container>
-      </main>
+      <Container className="w-full flex-1 lg:grid lg:max-w-7xl lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12">
+        <aside className="print:hidden lg:border-r lg:border-border lg:pr-6">
+          <div className="lg:sticky lg:top-0 lg:pt-10">
+            <p className="hidden pb-3 text-[12px] font-bold tracking-wide text-muted-foreground uppercase lg:block">Menu</p>
+            <NavTabs items={nav} />
+          </div>
+        </aside>
+        <main id="main" className="min-w-0">
+          <div className="pt-6 pb-1 sm:pt-8">
+            <h1 className="text-[30px] leading-tight font-semibold tracking-[-0.02em] sm:text-[40px]">{title}</h1>
+            {meta && <div className="mt-1 text-[14px] text-muted-foreground">{meta}</div>}
+          </div>
+          <div className="py-8 sm:py-10">{children}</div>
+        </main>
+      </Container>
       <footer className="border-t border-border py-6 text-center text-[13px] text-muted-foreground print:hidden">
         Need help? Write to us and a person will answer.
       </footer>

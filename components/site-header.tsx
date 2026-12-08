@@ -7,7 +7,8 @@ import { Logo } from "@/components/logo";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+export function SiteHeader({ account }: { account?: { href: string; label: string } }) {
+  const signIn = account ?? { href: "/sign-in", label: "Member sign in" };
   const pathname = usePathname();
   // The phone menu remembers the page it was opened on, so it closes itself after navigating.
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -23,8 +24,8 @@ export function SiteHeader() {
             <Link href="/apply" className="font-semibold text-primary hover:underline">
               Applications are open →
             </Link>
-            <Link href="/sign-in" className="font-semibold text-foreground hover:underline">
-              Member sign in
+            <Link href={signIn.href} className="font-semibold text-foreground hover:underline">
+              {signIn.label}
             </Link>
           </div>
         </div>
@@ -83,8 +84,8 @@ export function SiteHeader() {
           <Link href="/apply" className="mt-5 flex h-13 items-center justify-center bg-primary text-base font-semibold text-primary-foreground">
             Apply to join
           </Link>
-          <Link href="/sign-in" className="mt-3 flex h-12 items-center justify-center border-2 border-ink text-base font-semibold">
-            Member sign in
+          <Link href={signIn.href} className="mt-3 flex h-12 items-center justify-center border-2 border-ink text-base font-semibold">
+            {signIn.label}
           </Link>
         </nav>
       )}
