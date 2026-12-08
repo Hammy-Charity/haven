@@ -1,10 +1,11 @@
 "use client";
 
 import { useActionState } from "react";
-import { postUpdate, saveSettings, type ActionState } from "@/app/actions/member";
+import { cancelPayoutChange, invitePerson, makeMainContact, postUpdate, removePerson, requestPayoutChange, saveSettings, type ActionState } from "@/app/actions/member";
 import { FormMessage } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
-import { Input, Label, Textarea } from "@/components/ui/field";
+import { Input, Label, Select, Textarea } from "@/components/ui/field";
+import { orgTitles } from "@/lib/types";
 import { templates } from "@/data/templates";
 
 export function UpdateForm() {
@@ -101,6 +102,69 @@ export function SettingsForm({ defaults }: { defaults: SettingsDefaults }) {
         <FormMessage state={state} />
         <Button type="submit" size="lg" disabled={pending}>{pending ? "Saving…" : "Save changes"}</Button>
       </div>
+    </form>
+  );
+}
+
+/* ---------------- people and account safety ---------------- */
+
+export function InvitePersonForm() {
+  const [state, action, pending] = useActionState<ActionState, FormData>(invitePerson, {});
+  return (
+    <form action={action} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_200px]">
+        <div className="space-y-1"><Label htmlFor="p-email" className="block">Their email</Label><Input id="p-email" name="email" type="email" required /></div>
+        <div className="space-y-1"><Label htmlFor="p-title" className="block">Title</Label>
+          <Select id="p-title" name="title" defaultValue="Secretary">{orgTitles.map((t) => <option key={t}>{t}</option>)}</Select>
+        </div>
+      </div>
+      <FormMessage state={state} />
+      <Button type="submit" disabled={pending}>{pending ? "Adding…" : "Add and send sign-in link"}</Button>
+    </form>
+  );
+}
+
+export function PersonActions({ userId, email, self, canManage }: { userId: string; email: string; self: boolean; canManage: boolean }) {
+  const [rState, remove, rPending] = useActionState<ActionState, FormData>(removePerson, {});
+  const [mState, makeMain, mPending] = useActionState<ActionState, FormData>(makeMainContact, {});
+  const msg = rState.message ?? mState.message;
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-[13px]">
+      {canManage && !self && (
+        <form action={makeMain}><input type="hidden" name="userId" value={userId} />
+          <button type="submit" disabled={mPending} className="font-semibold text-foreground hover:underline">Make main contact</button></form>
+      )}
+      {(canManage || self) && (
+        <form action={remove} onSubmit={(e) => { if (!confirm(self ? "Leave this organization? You won't be able to sign in." : `Remove ${email}? They will be signed out.`)) e.preventDefault(); }}>
+          <input type="hidden" name="userId" value={userId} />
+          <button type="submit" disabled={rPending} className="font-semibold text-primary hover:underline">{self ? "Leave" : "Remove"}</button>
+        </form>
+      )}
+      {msg && <span className="text-muted-foreground">{msg}</span>}
+    </div>
+  );
+}
+
+export function PayoutRequestForm() {
+  const [state, action, pending] = useActionState<ActionState, FormData>(requestPayoutChange, {});
+  return (
+    <form action={action} className="space-y-3">
+      <div className="space-y-1">
+        <Label htmlFor="po-new" className="block">New payout account</Label>
+        <Input id="po-new" name="payout" required minLength={5} maxLength={500} placeholder="e.g. MTN MoMo merchant code, registered to the organization" />
+      </div>
+      <FormMessage state={state} />
+      <Button type="submit" variant="outline" disabled={pending}>Request the change</Button>
+    </form>
+  );
+}
+
+export function CancelPayoutForm() {
+  const [state, action, pending] = useActionState<ActionState, FormData>(cancelPayoutChange, {});
+  return (
+    <form action={action} className="space-y-2">
+      <Button type="submit" size="sm" disabled={pending}>Cancel this change</Button>
+      <FormMessage state={state} />
     </form>
   );
 }

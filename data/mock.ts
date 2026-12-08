@@ -196,12 +196,12 @@ export const sampleTeam: TeamMember[] = [
 ];
 
 export const sampleOrgAccounts: Record<string, OrgAccount[]> = {
-  "uganda-pilot": [{ userId: "m1", email: "director@pilot.example", role: "owner", invited: true }],
+  "uganda-pilot": [{ userId: "m1", email: "director@pilot.example", role: "main", title: "Director", invited: true }],
   "tumaini-reading-corner": [
-    { userId: "m2", email: "team@member.example", role: "owner", lastSignIn: "2026-12-04T17:20:00Z" },
-    { userId: "m3", email: "volunteer@member.example", role: "editor", lastSignIn: "2026-11-30T09:02:00Z" },
+    { userId: "m2", email: "team@member.example", role: "main", title: "President", lastSignIn: "2026-12-04T17:20:00Z" },
+    { userId: "m3", email: "volunteer@member.example", role: "member", title: "Secretary", lastSignIn: "2026-11-30T09:02:00Z" },
   ],
-  "nkabom-girls-fund": [{ userId: "m4", email: "coordinator@nkabom.example", role: "owner", lastSignIn: "2026-12-02T12:45:00Z" }],
+  "nkabom-girls-fund": [{ userId: "m4", email: "coordinator@nkabom.example", role: "main", title: "Coordinator", lastSignIn: "2026-12-02T12:45:00Z" }],
 };
 
 export const sampleOrgPrivate: Record<string, OrgPrivate> = {

@@ -9,6 +9,7 @@ import { esc, sendEmail } from "@/lib/email";
 import { isValidSubdomain, platformUrl, rootDomain } from "@/lib/domains";
 import { getApplication, listTeam, logAction } from "@/lib/store";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
+import { accountWithSignInLink, orgEmails, removeFromOrg } from "@/lib/accounts";
 
 export type ActionState = { ok?: boolean; message?: string };
 const DEMO_MSG = "Demo mode: nothing was saved or sent. Connect Supabase to make this real.";
@@ -247,14 +248,12 @@ export async function approveAndOnboard(_prev: ActionState, form: FormData): Pro
     .eq("id", app.id);
 
   // Create the member's account and a one-time sign-in link (Supabase sends nothing; we email it).
-  let link = await service.auth.admin.generateLink({ type: "invite", email: inviteEmail });
-  if (link.error) link = await service.auth.admin.generateLink({ type: "magiclink", email: inviteEmail }); // already has an account
-  if (link.error || !link.data.user) return { message: `Organization created, but the invite failed: ${link.error?.message}` };
-
-  await service.from("org_members").insert({ org_id: org.id, user_id: link.data.user.id, role: "owner" });
-
-  const type = link.data.properties.verification_type;
-  const url = platformUrl(`/auth/confirm?token_hash=${link.data.properties.hashed_token}&type=${type}&next=/dashboard`);
+  const acct = await accountWithSignInLink(inviteEmail, "/dashboard");
+  if ("error" in acct) return { message: `Organization created, but the invite failed: ${acct.error}` };
+  await service.from("org_members").insert({
+    org_id: org.id, user_id: acct.userId, role: "main", email: inviteEmail, title: app.role?.slice(0, 60) || null, added_by: admin.userId,
+  });
+  const url = acct.url;
   const sent = await sendEmail({
     to: inviteEmail,
     subject: `Welcome to Haven, ${name}`,
@@ -332,7 +331,8 @@ export async function inviteOrgAccount(_prev: ActionState, form: FormData): Prom
   const admin = await editor();
   if (!admin) return { message: READ_ONLY };
   const email = s(form, "email", 200).toLowerCase();
-  const role = s(form, "role") === "editor" ? "editor" : "owner";
+  const role = s(form, "role") === "main" ? "main" : "member";
+  const title = s(form, "title", 60) || null;
   const slug = s(form, "slug");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { message: "Enter a valid email address." };
   if (isDemo) return { ok: true, message: `${DEMO_MSG} In real use ${email} would get a sign-in link.` };
@@ -340,17 +340,20 @@ export async function inviteOrgAccount(_prev: ActionState, form: FormData): Prom
   const service = createAdminClient();
   const { data: org } = await service.from("organizations").select("id, name").eq("slug", slug).single();
   if (!org) return { message: "Organization not found." };
-  let link = await service.auth.admin.generateLink({ type: "invite", email });
-  if (link.error) link = await service.auth.admin.generateLink({ type: "magiclink", email });
-  if (link.error || !link.data.user) return { message: `Could not create the sign-in: ${link.error?.message}` };
-  await service.from("org_members").upsert({ org_id: org.id, user_id: link.data.user.id, role });
-  const url = platformUrl(`/auth/confirm?token_hash=${link.data.properties.hashed_token}&type=${link.data.properties.verification_type}&next=/dashboard`);
+  const acct = await accountWithSignInLink(email, "/dashboard");
+  if ("error" in acct) return { message: `Could not create the sign-in: ${acct.error}` };
+  const { data: existing } = await service.from("org_members").select("user_id").eq("org_id", org.id).eq("user_id", acct.userId).maybeSingle();
+  const { error } = existing
+    ? await service.from("org_members").update({ role, title: title ?? undefined, email }).eq("org_id", org.id).eq("user_id", acct.userId)
+    : await service.from("org_members").insert({ org_id: org.id, user_id: acct.userId, role, title, email, added_by: admin.userId });
+  if (error) return { message: /at most 5/.test(error.message) ? "This organization already has 5 people. Remove someone first." : `Could not add them: ${error.message}` };
+  if (role === "main") await service.from("org_members").update({ role: "member" }).eq("org_id", org.id).neq("user_id", acct.userId);
   await sendEmail({
     to: email,
     subject: `Your sign-in for ${org.name} on Haven`,
-    text: `You can now sign in to ${org.name}'s Haven dashboard:\n${url}\n\nThis link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.`,
+    text: `You can now sign in to ${org.name}'s Haven dashboard:\n${acct.url}\n\nThis link works once. Next time, sign in at ${platformUrl("/sign-in")} with this email address.`,
   });
-  await logAction(actor(admin), `gave a sign-in (${role}) to ${email} at`, org.name, slug);
+  await logAction(actor(admin), `gave a sign-in (${role === "main" ? "main contact" : title ?? "member"}) to ${email} at`, org.name, slug);
   revalidatePath(`/admin/organizations/${slug}`);
   return { ok: true, message: `Sign-in link sent to ${email}.` };
 }
@@ -361,11 +364,90 @@ export async function removeOrgAccount(_prev: ActionState, form: FormData): Prom
   if (isDemo) return { ok: true, message: DEMO_MSG };
   const service = createAdminClient();
   const { data: org } = await service.from("organizations").select("id, name").eq("slug", s(form, "slug")).single();
-  const { error } = await service.from("org_members").delete().eq("org_id", org?.id).eq("user_id", s(form, "userId"));
-  if (error) return { message: "Could not remove the sign-in." };
-  await logAction(actor(admin), `removed the sign-in of ${s(form, "email")} at`, org?.name, s(form, "slug"));
+  if (!org) return { message: "Organization not found." };
+  const done = await removeFromOrg(org.id, s(form, "userId"));
+  if (done.error) return { message: "Could not remove the sign-in." };
+  await logAction(actor(admin), `removed the sign-in of ${s(form, "email")} at`, org.name, s(form, "slug"));
   revalidatePath(`/admin/organizations/${s(form, "slug")}`);
-  return { ok: true, message: "Removed. They can no longer sign in to this organization." };
+  return { ok: true, message: "Removed and signed out everywhere." };
+}
+
+/**
+ * Account recovery: after checking who they are, swap a lost or hacked email for a
+ * new one. The new person keeps the same title and role; the old account is signed out.
+ */
+export async function replaceOrgEmail(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await editor();
+  if (!admin) return { message: READ_ONLY };
+  const slug = s(form, "slug");
+  const oldUserId = s(form, "userId");
+  const email = s(form, "newEmail", 200).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { message: "Enter the new email address." };
+  if (form.get("checked") !== "on") return { message: "Confirm that you checked who they are first." };
+  if (isDemo) return { ok: true, message: `${DEMO_MSG} In real use ${s(form, "oldEmail")} would be signed out and ${email} would get a sign-in link.` };
+
+  const service = createAdminClient();
+  const { data: org } = await service.from("organizations").select("id, name").eq("slug", slug).single();
+  const { data: old } = await service.from("org_members").select("role, title, email").eq("org_id", org?.id).eq("user_id", oldUserId).maybeSingle();
+  if (!org || !old) return { message: "That sign-in is no longer on this organization." };
+  const acct = await accountWithSignInLink(email, "/dashboard");
+  if ("error" in acct) return { message: `Could not create the new sign-in: ${acct.error}` };
+  if (acct.userId === oldUserId) return { message: "That's the same email address." };
+  // Remove first so the 5-person limit doesn't block the swap.
+  const done = await removeFromOrg(org.id, oldUserId);
+  if (done.error) return { message: `Could not remove the old sign-in: ${done.error}` };
+  const { error } = await service.from("org_members").insert({ org_id: org.id, user_id: acct.userId, role: old.role, title: old.title, email, added_by: admin.userId });
+  if (error) return { message: `The old sign-in was removed, but adding the new one failed: ${error.message}. Add ${email} below.` };
+  if (old.role === "main") await service.from("org_members").update({ role: "member" }).eq("org_id", org.id).neq("user_id", acct.userId);
+  await sendEmail({
+    to: email,
+    subject: `Your new sign-in for ${org.name} on Haven`,
+    text: `Haven has moved your sign-in for ${org.name} to this email address.\n\nSign in: ${acct.url}\n\nNext time, sign in at ${platformUrl("/sign-in")} with this email address.`,
+  });
+  for (const to of await orgEmails(org.id)) {
+    if (to !== email) await sendEmail({ to, subject: `Account change at ${org.name} on Haven`, text: `Haven replaced the sign-in ${old.email ?? "of one of your people"} with ${email}, after checking who they are. The old email can no longer sign in.` });
+  }
+  await logAction(actor(admin), `replaced the sign-in ${old.email ?? oldUserId} with ${email} at`, org.name, slug);
+  revalidatePath(`/admin/organizations/${slug}`);
+  return { ok: true, message: `Done. ${old.email ?? "The old email"} is signed out and ${email} has a sign-in link.` };
+}
+
+/** Freeze an organization while a hacked account is checked, or unfreeze it. */
+export async function setOrgFrozen(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await editor();
+  if (!admin) return { message: READ_ONLY };
+  const slug = s(form, "slug");
+  const freeze = s(form, "freeze") === "1";
+  const reason = s(form, "reason", 300);
+  if (freeze && !reason) return { message: "Say why, so the organization and the team know." };
+  if (isDemo) return { ok: true, message: DEMO_MSG };
+  const service = createAdminClient();
+  const { data: org, error } = await service.from("organizations")
+    .update({ frozen_at: freeze ? new Date().toISOString() : null, frozen_reason: freeze ? reason : null })
+    .eq("slug", slug).select("id, name").single();
+  if (error || !org) return { message: "Could not change it." };
+  await logAction(actor(admin), freeze ? `froze (${reason})` : "unfroze", org.name, slug);
+  revalidatePath(`/admin/organizations/${slug}`);
+  return { ok: true, message: freeze ? "Frozen. They can sign in and look, but can't change anything." : "Unfrozen." };
+}
+
+/** Cancel a requested payout change, or apply it now after checking with the organization. */
+export async function decidePayoutChange(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const admin = await editor();
+  if (!admin) return { message: READ_ONLY };
+  const slug = s(form, "slug");
+  const apply = s(form, "apply") === "1";
+  if (isDemo) return { ok: true, message: DEMO_MSG };
+  const service = createAdminClient();
+  const { data: org } = await service.from("organizations").select("id, name, payout_pending").eq("slug", slug).single();
+  if (!org?.payout_pending) return { message: "There's no pending change." };
+  const { error } = await service.from("organizations")
+    .update({ ...(apply ? { payout_details: org.payout_pending } : {}), payout_pending: null, payout_pending_at: null, payout_pending_by: null })
+    .eq("id", org.id);
+  if (error) return { message: "Could not change it." };
+  await logAction(actor(admin), apply ? "applied the requested payout change for" : "cancelled the requested payout change for", org.name, slug);
+  revalidatePath(`/admin/organizations/${slug}`);
+  return { ok: true, message: apply ? "Applied. The new payout account is in use." : "Cancelled. The payout account stays as it was." };
 }
 
 /* ------------------------------------------------------------ Haven team */
@@ -381,12 +463,11 @@ export async function inviteTeammate(_prev: ActionState, form: FormData): Promis
   if (isDemo) return { ok: true, message: `${DEMO_MSG} In real use ${name} would get a sign-in link as ${roleLabel[role as AdminRole].toLowerCase()}.` };
 
   const service = createAdminClient();
-  let link = await service.auth.admin.generateLink({ type: "invite", email });
-  if (link.error) link = await service.auth.admin.generateLink({ type: "magiclink", email });
-  if (link.error || !link.data.user) return { message: `Could not create the account: ${link.error?.message}` };
-  const { error } = await service.from("admins").upsert({ user_id: link.data.user.id, role, name, email });
+  const acct = await accountWithSignInLink(email, "/admin");
+  if ("error" in acct) return { message: `Could not create the account: ${acct.error}` };
+  const { error } = await service.from("admins").upsert({ user_id: acct.userId, role, name, email });
   if (error) return { message: "Could not add them to the team." };
-  const url = platformUrl(`/auth/confirm?token_hash=${link.data.properties.hashed_token}&type=${link.data.properties.verification_type}&next=/admin`);
+  const url = acct.url;
   await sendEmail({ to: email, subject: "You've been added to the Haven team", text: `${me.name} added you to the Haven team as ${roleLabel[role as AdminRole].toLowerCase()}.\n\nSign in: ${url}` });
   await logAction(actor(me), `added ${name} as ${roleLabel[role as AdminRole].toLowerCase()} to`, "Haven team");
   revalidatePath("/admin/team");

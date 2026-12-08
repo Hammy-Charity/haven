@@ -53,7 +53,12 @@ export type Ranked = { label: string; value: number };
 
 export type AdminRole = "owner" | "staff" | "volunteer";
 export type TeamMember = { userId: string; name: string; email: string; role: AdminRole; since: string; invited?: boolean };
-export type OrgAccount = { userId: string; email: string; role: "owner" | "editor"; lastSignIn?: string; invited?: boolean };
+export type OrgAccount = { userId: string; email: string; role: "main" | "member"; title?: string; lastSignIn?: string; invited?: boolean };
+/** Account safety details an organization's own people see. */
+export type OrgSecurity = { frozenAt?: string; frozenReason?: string; payoutDetails?: string; payoutPending?: string; payoutPendingAt?: string };
+export const PAYOUT_HOLD_HOURS = 48;
+export const MAX_ORG_PEOPLE = 5;
+export const orgTitles = ["President", "Vice president", "Secretary", "Treasurer", "Director", "Coordinator", "Board member", "Volunteer"];
 export type AuditEntry = { id: string; at: string; actor: string; action: string; target?: string; orgSlug?: string };
 /** Private details only the Haven team sees. */
-export type OrgPrivate = { status: "onboarding" | "live" | "paused"; payoutDetails?: string; interviewNotes?: string; applicationId?: string; hiddenUpdates: string[] };
+export type OrgPrivate = OrgSecurity & { status: "onboarding" | "live" | "paused"; interviewNotes?: string; applicationId?: string; hiddenUpdates: string[] };

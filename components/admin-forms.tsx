@@ -1,12 +1,12 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { addNote, approveAndOnboard, recommendApplication, returnApplication, setAssignment, changeTeammate, declineApplication, editOrgDetails, inviteOrgAccount, inviteTeammate, removeOrgAccount, setOrgStatus, setUpdateHidden, type ActionState } from "@/app/actions/admin";
+import { addNote, approveAndOnboard, recommendApplication, returnApplication, setAssignment, changeTeammate, declineApplication, editOrgDetails, inviteOrgAccount, inviteTeammate, removeOrgAccount, replaceOrgEmail, setOrgFrozen, decidePayoutChange, setOrgStatus, setUpdateHidden, type ActionState } from "@/app/actions/admin";
 import { FormMessage } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select, Textarea } from "@/components/ui/field";
 import { templates } from "@/data/templates";
-import type { Application } from "@/lib/types";
+import { orgTitles, type Application } from "@/lib/types";
 
 export function NoteForm({ applicationId }: { applicationId: string }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(addNote, {});
@@ -327,14 +327,72 @@ export function OrgAccountInviteForm({ slug }: { slug: string }) {
   return (
     <form action={action} className="space-y-3">
       <input type="hidden" name="slug" value={slug} />
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_140px]">
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_150px_150px]">
         <div className="space-y-1"><Label htmlFor="oa-email" className="block">Email</Label><Input id="oa-email" name="email" type="email" required /></div>
+        <div className="space-y-1"><Label htmlFor="oa-title" className="block">Title</Label>
+          <Select id="oa-title" name="title" defaultValue="Secretary">{orgTitles.map((t) => <option key={t}>{t}</option>)}</Select>
+        </div>
         <div className="space-y-1"><Label htmlFor="oa-role" className="block">Access</Label>
-          <Select id="oa-role" name="role" defaultValue="editor"><option value="owner">Owner</option><option value="editor">Editor</option></Select>
+          <Select id="oa-role" name="role" defaultValue="member"><option value="main">Main contact</option><option value="member">Member</option></Select>
         </div>
       </div>
       <FormMessage state={state} />
       <Button type="submit" variant="outline" disabled={pending}>Send sign-in link</Button>
+    </form>
+  );
+}
+
+/** Account recovery: replace a lost or hacked email after checking who they are. */
+export function ReplaceEmailForm({ slug, accounts }: { slug: string; accounts: { userId: string; email: string }[] }) {
+  const [state, action, pending] = useActionState<ActionState, FormData>(replaceOrgEmail, {});
+  const [userId, setUserId] = useState(accounts[0]?.userId ?? "");
+  return (
+    <form action={action} className="space-y-3">
+      <input type="hidden" name="slug" value={slug} />
+      <input type="hidden" name="oldEmail" value={accounts.find((a) => a.userId === userId)?.email ?? ""} />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1"><Label htmlFor="re-old" className="block">Lost or hacked email</Label>
+          <Select id="re-old" name="userId" value={userId} onChange={(e) => setUserId(e.target.value)}>
+            {accounts.map((a) => <option key={a.userId} value={a.userId}>{a.email}</option>)}
+          </Select>
+        </div>
+        <div className="space-y-1"><Label htmlFor="re-new" className="block">New email</Label><Input id="re-new" name="newEmail" type="email" required /></div>
+      </div>
+      <label className="flex items-start gap-2 text-[14px]">
+        <input type="checkbox" name="checked" required className="mt-1" />
+        <span>I checked who they are, for example on a video call or against their application and registration documents.</span>
+      </label>
+      <FormMessage state={state} />
+      <Button type="submit" variant="outline" disabled={pending || !accounts.length}>Replace and sign out the old email</Button>
+    </form>
+  );
+}
+
+export function FreezeForm({ slug, frozen }: { slug: string; frozen: boolean }) {
+  const [state, action, pending] = useActionState<ActionState, FormData>(setOrgFrozen, {});
+  return (
+    <form action={action} className="space-y-3">
+      <input type="hidden" name="slug" value={slug} />
+      <input type="hidden" name="freeze" value={frozen ? "0" : "1"} />
+      {!frozen && (
+        <div className="space-y-1"><Label htmlFor="fz-reason" className="block">Reason</Label>
+          <Input id="fz-reason" name="reason" required maxLength={300} placeholder="e.g. Director reports their email was hacked" />
+        </div>
+      )}
+      <FormMessage state={state} />
+      <Button type="submit" variant={frozen ? "default" : "outline"} disabled={pending}>{frozen ? "Unfreeze" : "Freeze account"}</Button>
+    </form>
+  );
+}
+
+export function PayoutDecisionForm({ slug }: { slug: string }) {
+  const [state, action, pending] = useActionState<ActionState, FormData>(decidePayoutChange, {});
+  return (
+    <form action={action} className="flex flex-wrap items-center gap-2">
+      <input type="hidden" name="slug" value={slug} />
+      <Button type="submit" name="apply" value="0" size="sm" disabled={pending}>Cancel change</Button>
+      <Button type="submit" name="apply" value="1" size="sm" variant="outline" disabled={pending}>Apply now</Button>
+      {state.message && <span className="text-[13px] text-muted-foreground">{state.message}</span>}
     </form>
   );
 }

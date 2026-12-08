@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActivityList } from "@/components/activity-list";
 import { Panel, Stat } from "@/components/app-shell";
-import { EditOrgForm, HideUpdateForm, OrgAccountInviteForm, RemoveOrgAccountForm, StatusForm } from "@/components/admin-forms";
+import { EditOrgForm, FreezeForm, HideUpdateForm, OrgAccountInviteForm, PayoutDecisionForm, RemoveOrgAccountForm, ReplaceEmailForm, StatusForm } from "@/components/admin-forms";
 import { ColumnChart, LineChart, RankBars } from "@/components/charts";
 import { requirePermission } from "@/lib/auth";
 import { can } from "@/lib/permissions";
@@ -35,6 +35,7 @@ export default async function AdminOrgPage(props: PageProps<"/admin/organization
         <Link href="/admin/organizations" className="text-[14px] font-semibold text-primary hover:underline">← All organizations</Link>
         <div className="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
+            {priv?.frozenAt && <p className="mb-2 inline-block bg-primary px-2 py-0.5 text-[13px] font-bold text-primary-foreground uppercase">Frozen{priv.frozenReason ? `: ${priv.frozenReason}` : ""}</p>}
             <p className="text-[13px] font-bold text-primary uppercase">{statusLabel[status]} · Verified {formatDate(org.verifiedOn)}{org.isPilot ? " · Pilot partner" : ""}</p>
             <h2 className="mt-1 text-[36px] leading-[1.05] font-semibold tracking-[-0.02em]">{org.name}</h2>
             <p className="mt-1 text-[15px] text-muted-foreground">
@@ -119,7 +120,7 @@ export default async function AdminOrgPage(props: PageProps<"/admin/organization
                   <span>
                     <span className="font-semibold break-all">{a.email}</span>
                     <span className="block text-[13px] text-muted-foreground">
-                      {a.role === "owner" ? "Owner" : "Editor"} · {a.invited ? "Invited, not signed in yet" : `Last signed in ${when(a.lastSignIn)}`}
+                      {a.title ?? "No title"}{a.role === "main" ? " · Main contact" : ""} · {a.invited ? "Invited, not signed in yet" : `Last signed in ${when(a.lastSignIn)}`}
                     </span>
                   </span>
                   {canEdit && <RemoveOrgAccountForm slug={slug} userId={a.userId} email={a.email} />}
@@ -129,9 +130,33 @@ export default async function AdminOrgPage(props: PageProps<"/admin/organization
             {canEdit && <OrgAccountInviteForm slug={slug} />}
           </Panel>
 
+          {canEdit && (
+            <Panel title="Account recovery">
+              <div className="space-y-8">
+                <div>
+                  <h3 className="mb-2 text-[17px] font-semibold">1. Freeze while you check</h3>
+                  <p className="mb-3 text-[14px] text-muted-foreground">They can still sign in and look, but can&apos;t edit their site, post, change people or touch payout details.</p>
+                  <FreezeForm slug={slug} frozen={!!priv?.frozenAt} />
+                </div>
+                <div>
+                  <h3 className="mb-2 text-[17px] font-semibold">2. Replace a lost or hacked email</h3>
+                  <p className="mb-3 text-[14px] text-muted-foreground">The new email keeps the same title and access. The old one is signed out everywhere.</p>
+                  <ReplaceEmailForm slug={slug} accounts={accounts.map((a) => ({ userId: a.userId, email: a.email }))} />
+                </div>
+              </div>
+            </Panel>
+          )}
+
           <Panel title="Private to the Haven team">
             <dl className="space-y-3 text-[15px]">
               <div><dt className="text-muted-foreground">Payout account</dt><dd className="font-semibold">{priv?.payoutDetails ?? "Not recorded"}</dd></div>
+              {priv?.payoutPending && (
+                <div className="bg-highlight px-3 py-2 text-highlight-foreground">
+                  <dt className="font-semibold">Change requested {when(priv.payoutPendingAt)}</dt>
+                  <dd className="mb-2">{priv.payoutPending}. Applies automatically 48 hours after the request unless cancelled.</dd>
+                  {canEdit && <PayoutDecisionForm slug={slug} />}
+                </div>
+              )}
               <div><dt className="text-muted-foreground">Interview notes</dt><dd>{priv?.interviewNotes ?? "None"}</dd></div>
               <div><dt className="text-muted-foreground">Addresses</dt><dd>{subdomainHost(org)}{org.customDomain ? ` and ${org.customDomain.host} (${org.customDomain.status})` : ""}</dd></div>
               {priv?.applicationId && (

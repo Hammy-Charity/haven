@@ -1,9 +1,10 @@
 import subprocess, sys
-U = {k: f"00000000-0000-0000-0000-00000000000{c}" for k, c in dict(owner="a", staff="b", staff2="c", vol="d", vol2="e", member="f").items()}
+U = {k: f"00000000-0000-0000-0000-00000000000{c}" for k, c in dict(owner="a", staff="b", staff2="c", vol="d", vol2="e", member="f", member2="1").items()}
 A1, A2 = "aaaaaaaa-0000-0000-0000-000000000001", "aaaaaaaa-0000-0000-0000-000000000002"
 ORG = "11111111-1111-1111-1111-111111111111"
 def run(who, sql):
-    if who == "anon": pre = "set role anon; select set_config('request.jwt.claims','{\"role\":\"anon\"}',false);"
+    if who == "db": pre = ""  # the database owner, as the scheduled job runs
+    elif who == "anon": pre = "set role anon; select set_config('request.jwt.claims','{\"role\":\"anon\"}',false);"
     elif who == "service": pre = "set role service_role; select set_config('request.jwt.claims','{\"role\":\"service_role\"}',false);"
     else: pre = f"set role authenticated; select set_config('request.jwt.claims','{{\"sub\":\"{U[who]}\",\"role\":\"authenticated\"}}',false);"
     # run inside a transaction and roll back so every test starts from the seed
@@ -63,6 +64,23 @@ check("member can't publish own site", "member", upd("organizations", "status='l
 check("member's domain change resets to pending", "member", upd("organizations", "custom_domain='a.org', custom_domain_status='active'", f"id='{ORG}'") + f"; select custom_domain_status from organizations where id='{ORG}'", "pending")
 check("member uploads photo to own folder", "member", f"insert into storage.objects (bucket_id,name) values ('update-photos','{ORG}/1.jpg'); select 1", "1")
 check("member can't upload to another folder", "member", f"insert into storage.objects (bucket_id,name) values ('update-photos','22222222-2222-2222-2222-222222222222/1.jpg')", "ERROR")
+
+# people, freeze and payout hold
+M2 = U["member2"]
+check("seeded member is the main contact", "member", f"select role from org_members where user_id='{U['member']}'", "main")
+check("member sees their organization's people", "service", f"insert into org_members (org_id,user_id) values ('{ORG}','{M2}'); set role authenticated; select set_config('request.jwt.claims','{{\"sub\":\"{U['member']}\",\"role\":\"authenticated\"}}',false); " + cnt("org_members"), "2")
+check("member can't add people directly", "member", f"insert into org_members (org_id,user_id) values ('{ORG}','{M2}')", "ERROR")
+check("sixth person is refused", "service", "insert into auth.users (id,email) select gen_random_uuid(), 'p'||g||'@x' from generate_series(1,5) g; " + f"insert into org_members (org_id,user_id) select '{ORG}', id from auth.users where email like 'p%@x'", "ERROR")
+check("removing the main contact promotes the next person", "service", f"insert into org_members (org_id,user_id) values ('{ORG}','{M2}'); delete from org_members where user_id='{U['member']}'; select role from org_members where user_id='{M2}'", "main")
+check("member can't change payout directly", "member", upd("organizations", "payout_details='hacker'", f"id='{ORG}'") + f"; select coalesce(payout_details,'none') from organizations where id='{ORG}'", "none")
+check("member requests a payout change (held)", "member", upd("organizations", "payout_pending='new acct', payout_pending_at='2000-01-01'", f"id='{ORG}'") + f"; select (payout_pending_at > now() - interval '1 minute')::text from organizations where id='{ORG}'", "true")
+check("held change applies after 48 hours", "db", f"update organizations set payout_pending='new acct', payout_pending_at=now()-interval '49 hours' where id='{ORG}'; select private.apply_due_payouts(); select payout_details from organizations where id='{ORG}'", "new acct")
+check("held change waits before 48 hours", "db", f"update organizations set payout_pending='new acct', payout_pending_at=now()-interval '47 hours' where id='{ORG}'; select private.apply_due_payouts(); select coalesce(payout_details,'none') from organizations where id='{ORG}'", "none")
+check("member can't unfreeze", "service", f"update organizations set frozen_at=now() where id='{ORG}'; set role authenticated; select set_config('request.jwt.claims','{{\"sub\":\"{U['member']}\",\"role\":\"authenticated\"}}',false); " + upd("organizations", "frozen_at=null", f"id='{ORG}'"), "ERROR")
+check("frozen org can't edit its site", "service", f"update organizations set frozen_at=now() where id='{ORG}'; set role authenticated; select set_config('request.jwt.claims','{{\"sub\":\"{U['member']}\",\"role\":\"authenticated\"}}',false); " + upd("organizations", "summary='x'", f"id='{ORG}'"), "ERROR")
+check("frozen org can't post updates", "service", f"update organizations set frozen_at=now() where id='{ORG}'; set role authenticated; select set_config('request.jwt.claims','{{\"sub\":\"{U['member']}\",\"role\":\"authenticated\"}}',false); insert into impact_updates (org_id,title,body) values ('{ORG}','Hello','x')", "ERROR")
+check("member posts updates when not frozen", "member", f"insert into impact_updates (org_id,title,body) values ('{ORG}','Hello','x'); select 1", "1")
+check("staff freeze an organization", "staff", upd("organizations", "frozen_at=now()", f"id='{ORG}'"), "1")
 
 # public
 check("anyone can apply", "anon", "insert into applications (org_name,country,city,org_type,mission,contact_name,email,phone) values ('N','K','C','T','m','c','e@x','1'); select 1", "1")

@@ -6,7 +6,7 @@ import { isDemo } from "@/lib/env";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { getOrganization, organizations, type Organization } from "@/data/organizations";
 import { sampleApplications, sampleAudit, sampleDonations, sampleOrgAccounts, sampleOrgPrivate, sampleTeam, sampleVisits } from "@/data/mock";
-import type { AdminRole, Application, AuditEntry, Donation, OrgAccount, OrgPrivate, Ranked, TeamMember, VisitDay } from "@/lib/types";
+import type { AdminRole, Application, AuditEntry, Donation, OrgAccount, OrgPrivate, OrgSecurity, Ranked, TeamMember, VisitDay } from "@/lib/types";
 
 /* ------------------------------------------------------------ organizations */
 
@@ -216,13 +216,17 @@ export async function getOrgPrivate(slug: string): Promise<OrgPrivate | null> {
   const sb = await createClient();
   const { data } = await sb
     .from("organizations")
-    .select("status, payout_details, interview_notes, applications(id), impact_updates(title, hidden)")
+    .select("status, payout_details, interview_notes, frozen_at, frozen_reason, payout_pending, payout_pending_at, applications(id), impact_updates(title, hidden)")
     .eq("slug", slug)
     .maybeSingle();
   if (!data) return null;
   return {
     status: data.status,
     payoutDetails: data.payout_details ?? undefined,
+    frozenAt: data.frozen_at ?? undefined,
+    frozenReason: data.frozen_reason ?? undefined,
+    payoutPending: data.payout_pending ?? undefined,
+    payoutPendingAt: data.payout_pending_at ?? undefined,
     interviewNotes: data.interview_notes ?? undefined,
     applicationId: (data.applications as { id: string }[] | null)?.[0]?.id,
     hiddenUpdates: ((data.impact_updates ?? []) as { title: string; hidden: boolean }[]).filter((u) => u.hidden).map((u) => u.title),
@@ -235,7 +239,7 @@ export async function getOrgAccounts(slug: string): Promise<OrgAccount[]> {
   const { createAdminClient } = await import("@/lib/supabase/server");
   const sb = await createClient();
   const { data: org } = await sb.from("organizations").select("id").eq("slug", slug).single();
-  const { data: rows } = await sb.from("org_members").select("user_id, role").eq("org_id", org?.id);
+  const { data: rows } = await sb.from("org_members").select("user_id, role, title, email").eq("org_id", org?.id).order("created_at");
   // Emails and last sign-in live in Supabase Auth; read them with the service key (admins only reach this).
   const service = createAdminClient();
   return Promise.all(
@@ -244,12 +248,37 @@ export async function getOrgAccounts(slug: string): Promise<OrgAccount[]> {
       return {
         userId: r.user_id,
         role: r.role,
-        email: data.user?.email ?? "unknown",
+        title: r.title ?? undefined,
+        email: data.user?.email ?? r.email ?? "unknown",
         lastSignIn: data.user?.last_sign_in_at ?? undefined,
         invited: !data.user?.last_sign_in_at,
       };
     }),
   );
+}
+
+/** The people who sign in for an organization, as its own members see them. */
+export async function getOrgPeople(slug: string): Promise<OrgAccount[]> {
+  if (isDemo) return sampleOrgAccounts[slug] ?? [];
+  const sb = await createClient();
+  const { data: org } = await sb.from("organizations").select("id").eq("slug", slug).single();
+  const { data } = await sb.from("org_members").select("user_id, role, title, email").eq("org_id", org?.id).order("created_at");
+  return (data ?? []).map((r) => ({ userId: r.user_id, role: r.role, title: r.title ?? undefined, email: r.email ?? "" }));
+}
+
+/** Freeze and payout details for an organization's own dashboard. */
+export async function getOrgSecurity(slug: string): Promise<OrgSecurity> {
+  if (isDemo) return { payoutDetails: sampleOrgPrivate[slug]?.payoutDetails };
+  const sb = await createClient();
+  const { data } = await sb.from("organizations")
+    .select("frozen_at, frozen_reason, payout_details, payout_pending, payout_pending_at").eq("slug", slug).maybeSingle();
+  return {
+    frozenAt: data?.frozen_at ?? undefined,
+    frozenReason: data?.frozen_reason ?? undefined,
+    payoutDetails: data?.payout_details ?? undefined,
+    payoutPending: data?.payout_pending ?? undefined,
+    payoutPendingAt: data?.payout_pending_at ?? undefined,
+  };
 }
 
 /** asServer: read the whole team even when the signed-in person (a volunteer) can only see themselves. */
