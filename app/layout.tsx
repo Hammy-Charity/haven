@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Jost, Libre_Caslon_Display } from "next/font/google";
+import { Figtree, Source_Serif_4 } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Headlines: a high-contrast Caslon for a classic, trustworthy voice.
-// Text and small headings: Jost, a clean geometric sans that stays legible on small phones.
-const heading = Libre_Caslon_Display({ variable: "--font-heading", subsets: ["latin"], weight: "400" });
-const body = Jost({ variable: "--font-body", subsets: ["latin"] });
+// Headlines: Source Serif 4 at display size, semibold: classic and steady, never fragile.
+// Text, small headings and buttons: Figtree, a warm, highly legible sans.
+const heading = Source_Serif_4({ variable: "--font-heading", subsets: ["latin"], axes: ["opsz"] });
+const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: `${site.name}: ${site.tagline}`, template: `%s · ${site.name}` },

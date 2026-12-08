@@ -10,7 +10,7 @@ export function PageIntro({ kicker, title, children, aside }: { kicker: string; 
     <section className="border-b border-border bg-secondary">
       <Container className="py-16 text-center sm:py-24">
         <Kicker className="justify-center">{kicker}</Kicker>
-        <h1 className="mx-auto mt-5 max-w-4xl text-[44px] leading-[1.04] font-normal tracking-[-0.02em] sm:text-[68px]">{title}</h1>
+        <h1 className="mx-auto mt-5 max-w-4xl text-[44px] leading-[1.04] tracking-[-0.02em] sm:text-[68px]">{title}</h1>
         {children && <div className="mx-auto mt-6 max-w-2xl text-[18px] leading-relaxed text-muted-foreground">{children}</div>}
         {aside}
       </Container>
@@ -30,7 +30,7 @@ export function SectionHead({ label, title, children }: { label: string; title: 
     <div className="rule-heavy grid gap-3 pt-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-8">
       <p className="eyebrow pt-2 text-primary">{label}</p>
       <div>
-        <h2 className="text-[32px] leading-[1.1] font-normal tracking-[-0.015em] sm:text-[44px]">{title}</h2>
+        <h2 className="text-[32px] leading-[1.1] tracking-[-0.015em] sm:text-[44px]">{title}</h2>
         {children && <div className="mt-3 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">{children}</div>}
       </div>
     </div>

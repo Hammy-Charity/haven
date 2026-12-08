@@ -6,6 +6,11 @@ export const site = {
   promise: "Free, verified websites for charities, foundations and community groups",
   description:
     "Givehall is a home for every good mission: free, verified websites for small charities, foundations, scholarship funds and community groups, with live impact updates and mobile money donations.",
+  /**
+   * The homepage video. Paste a YouTube or Vimeo link, or the address of an .mp4 file.
+   * Leave it empty to show the "video coming soon" poster.
+   */
+  videoUrl: "" as string,
   email: "hello@givehall.org", // works once givehall.org is bought and email is set up
   nav: [
     { href: "/about", label: "About us" },

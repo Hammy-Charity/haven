@@ -6,20 +6,20 @@ import { Container, Kicker, SampleNote } from "@/components/section";
 import { VerifiedStamp } from "@/components/verified-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { listPublicOrgs } from "@/lib/store";
+import { site } from "@/lib/site";
+import { VideoPlayer } from "@/components/video-section";
 
 const promises = [
-  ["Free", "No setup fee, no monthly plan, no cut of donations. Ever."],
-  ["Verified", "Every member is reviewed and approved by a person."],
-  ["Phone-first", "Pages built to open fast on a basic phone and weak signal."],
+  ["Free", "No setup fees, no subscriptions and no share of donations. Not now, not later."],
+  ["Verified", "Every organization is reviewed by a person before it joins, so supporters can give with confidence."],
+  ["Supported", "We set up your website with you, and we are a message away whenever you need help."],
 ];
 
 const icons: Record<string, React.ReactNode> = {
   stamp: <><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>,
   news: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8M8 13h8M8 17h5" /></>,
-  phone: <><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 17.5h2" /></>,
   money: <><rect x="3" y="7" width="18" height="11" rx="2" /><circle cx="12" cy="12.5" r="2.5" /></>,
   key: <><circle cx="8" cy="12" r="4" /><path d="M12 12h9M18 12v3M21 12v2" /></>,
-  heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
 };
 
 function Icon({ name }: { name: string }) {
@@ -32,42 +32,32 @@ function Icon({ name }: { name: string }) {
 
 const features = [
   {
-    title: "A Verified stamp people can trust",
+    title: "A mark of trust",
     icon: "stamp",
-    body: "We don't let just anyone in. A person reviews and approves every organization before it joins, so supporters know the group behind the page is real.",
+    body: "The Verified stamp tells every visitor that a real person has checked who you are, spoken with your team and confirmed your work.",
   },
   {
-    title: "Updates straight from the field",
+    title: "Your story, kept current",
     icon: "news",
-    body: "Post a photo and a few lines from your phone whenever something happens. Supporters see the work as it unfolds, not a page that hasn't changed in three years.",
+    body: "Share news, photos and milestones in a few minutes, so supporters see the work as it happens rather than a page that never changes.",
   },
   {
-    title: "Donations by mobile money",
+    title: "Giving made simple",
     icon: "money",
-    body: "Supporters will be able to give with MTN Mobile Money, Airtel Money, M-Pesa and cards, straight to your own account. We are piloting this carefully before switching it on.",
+    body: "Supporters will be able to give by card or mobile money, straight to your organization's own account. We are introducing this carefully, starting with our pilot partners.",
   },
   {
-    title: "Light enough for any phone",
-    icon: "phone",
-    body: "Pages are small and fast, so they open on a basic smartphone over a weak signal. You can run everything from your phone; no laptop needed.",
-  },
-  {
-    title: "Yours to keep",
+    title: "Always yours",
     icon: "key",
-    body: "Your name, photos, words and supporters belong to you. Export your content and bring your own web address whenever you like.",
-  },
-  {
-    title: "Free, for real",
-    icon: "heart",
-    body: "Givehall is funded by grants, partners and sponsors, never by the organizations it serves.",
+    body: "Your name, words, photos and supporters belong to you. Bring your own web address whenever you are ready, and take your content with you if you ever leave.",
   },
 ];
 
 const steps = [
-  ["Apply", "Tell us about your organization in a short form. About ten minutes, and it works on a phone."],
-  ["Talk with us", "We read every application ourselves, check your details and usually arrange a short call or WhatsApp chat."],
-  ["Get stamped", "Once approved, your organization receives the Verified stamp and joins the member list."],
-  ["Go live", "We help you publish your story, photos and contacts. Then you post updates whenever you like."],
+  ["Apply", "Tell us about your organization in a short form. It takes about ten minutes."],
+  ["Meet us", "We read every application ourselves and arrange a short call to learn about your work."],
+  ["Get verified", "Once approved, you receive the Verified stamp and a free web address of your own."],
+  ["Go live", "We help you publish your story and photos. From then on, sharing updates is in your hands."],
 ];
 
 export default async function Home() {
@@ -81,8 +71,8 @@ export default async function Home() {
             A home for every good mission.
           </h1>
           <p className="mx-auto mt-7 max-w-2xl text-[18px] leading-relaxed text-[#F6DADF] sm:text-[20px]">
-            Givehall gives small charities, foundations, scholarship funds and community groups a free, verified website,
-            so the people who want to help can find them, trust them and see what they do.
+            Givehall gives small charities, foundations and community groups a free, trusted website, so the people who
+            want to help can find them, believe in them and support their work.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link href="/apply" className={buttonVariants({ size: "lg", variant: "light", className: "text-primary hover:bg-[#FBF1F1]" })}>Apply to join</Link>
@@ -97,14 +87,19 @@ export default async function Home() {
       {/* The statement */}
       <Container className="py-20 sm:py-28">
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-16">
-        <h2 className="text-[40px] leading-[1.06] tracking-[-0.02em] sm:text-[58px]">
-          Good work deserves to be found.
+        <h2 className="text-[40px] leading-[1.06] tracking-[-0.02em] sm:text-[56px]">
+          Good work deserves to be seen.
         </h2>
-        <p className="text-[18px] leading-relaxed text-muted-foreground md:pt-3">
-          Across the world, small groups feed children, run libraries, fund scholarships and care for their neighbours.
-          Most have no website, or one nobody can update. Without a credible place online, it is hard for donors and
-          partners to find them, and harder still to trust them. Givehall closes that gap, at no cost to them.
-        </p>
+        <div className="space-y-4 text-[18px] leading-relaxed text-muted-foreground md:pt-2">
+          <p>
+            Every day, small organizations do remarkable things. They pay school fees, run reading rooms, care for elders
+            and keep families fed. Too often, nobody beyond their own community knows.
+          </p>
+          <p>
+            When a donor or partner looks them up and finds nothing, trust never has a chance to begin. We started
+            Givehall so that size and budget never decide whether good work gets noticed.
+          </p>
+        </div>
         </div>
         <dl className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius)] bg-border sm:grid-cols-3">
           {promises.map(([t, d]) => (
@@ -116,25 +111,42 @@ export default async function Home() {
         </dl>
       </Container>
 
-      {/* A quiet quote band */}
+      {/* Video */}
       <section className="bg-secondary">
-        <Container className="py-16 text-center sm:py-20">
+        <Container className="grid items-center gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-14">
+          <div>
+            <Kicker>See it in action</Kicker>
+            <h2 className="mt-4 text-[36px] leading-[1.08] sm:text-[46px]">How Givehall works, in two minutes.</h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">
+              Follow one organization from its application to a live, verified website, and see what supporters find
+              when they visit.
+            </p>
+            <Link href="/apply" className={buttonVariants({ className: "mt-7" })}>Apply to join</Link>
+          </div>
+          <VideoPlayer url={site.videoUrl} title="How Givehall works" />
+        </Container>
+      </section>
+
+      {/* A quiet quote band */}
+      <section>
+        <Container className="py-20 text-center sm:py-24">
           <blockquote className="mx-auto max-w-3xl font-display text-[30px] leading-[1.25] sm:text-[40px]">
-            &ldquo;A donor hears about a group and searches for it. If nothing credible comes up, they move on.&rdquo;
+            &ldquo;When someone hears about a good cause, the first thing they do is look it up. What they find decides whether they help.&rdquo;
           </blockquote>
           <p className="eyebrow mt-6 text-primary">Why Givehall exists</p>
         </Container>
       </section>
 
       {/* What members get */}
+      <section className="border-t border-border">
       <Container className="py-20 sm:py-28">
         <div className="max-w-3xl">
           <Kicker>What members get</Kicker>
           <h2 className="mt-4 text-[38px] leading-[1.08] tracking-[-0.02em] sm:text-[52px]">
-            Everything a small team needs to be seen, and nothing it has to pay for.
+            Everything you need to be found, trusted and supported.
           </h2>
         </div>
-        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-x-14 gap-y-12 sm:grid-cols-2">
           {features.map((f) => (
             <div key={f.title}>
               <Icon name={f.icon} />
@@ -145,19 +157,21 @@ export default async function Home() {
         </div>
       </Container>
 
+      </section>
+
       {/* The stamp: dark split section */}
       <section className="bg-night text-[#F4EFEA]">
         <Container className="grid items-center gap-12 py-20 sm:py-28 md:grid-cols-2">
           <div className="text-center md:text-left">
             <p className="eyebrow text-[#F7A8B6]">What the stamp means</p>
             <h2 className="mt-4 text-[38px] leading-[1.08] tracking-[-0.02em] sm:text-[52px]">
-              Every website comes with proof that a person checked.
+              Behind every website, a person who checked.
             </h2>
             <ul className="mt-8 space-y-5 text-left">
               {[
-                ["We checked who they are", "Registration or community references, the people in charge, and where they work."],
-                ["We spoke with them", "A real conversation with the team, not just a form."],
-                ["Donations go to them", "Money goes to the organization's own account. Givehall never holds it."],
+                ["We confirm who they are", "Registration or community references, the people in charge, and where they work."],
+                ["We speak with them", "A real conversation with the team, not just a form."],
+                ["Gifts go straight to them", "Donations go to the organization's own account. Givehall never holds the money."],
               ].map(([t, d]) => (
                 <li key={t} className="flex gap-4">
                   <span className="mt-2.5 size-2 flex-none rounded-full bg-[#F7A8B6]" aria-hidden="true" />
@@ -179,7 +193,7 @@ export default async function Home() {
         <div className="max-w-3xl">
           <Kicker>How joining works</Kicker>
           <h2 className="mt-4 text-[38px] leading-[1.08] tracking-[-0.02em] sm:text-[52px]">
-            By application, because a stamp only means something if a person checked.
+            Joining is by application, because trust is earned, not assumed.
           </h2>
         </div>
         <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -203,7 +217,7 @@ export default async function Home() {
             <div>
               <Kicker>Members</Kicker>
               <h2 className="mt-4 text-[38px] leading-[1.08] tracking-[-0.02em] sm:text-[52px]">Verified so far.</h2>
-              <p className="mt-3 max-w-xl text-[17px] text-muted-foreground">Our first member and pilot partner is in Uganda, with more joining as we grow.</p>
+              <p className="mt-3 max-w-xl text-[17px] text-muted-foreground">Our first partner is in Uganda, and more organizations are joining as we grow.</p>
             </div>
             <Link href="/organizations" className={buttonVariants({ variant: "outline" })}>See all organizations</Link>
           </div>

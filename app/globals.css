@@ -3,7 +3,7 @@
   White pages with lots of air. Cardinal red leads in large flat fields (the
   hero, the stamp, buttons); blush bands and deep oxblood support it; warm
   gold appears only as light in pictures. Neutrals lean toward the red.
-  Type: Libre Caslon Display for headlines, Jost for everything else.
+  Type: Source Serif 4 (semibold, display size) for headlines, Figtree for everything else.
   For Next.js + Tailwind CSS v4 + shadcn/ui.
   Contrast: ink on white 18.4:1, red on white 6.9:1, white on red 6.9:1,
   muted grey on white 6.6:1, ink on highlighter 15:1.
@@ -117,10 +117,10 @@
   * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; }
   body { @apply bg-background text-foreground; font-family: var(--font-sans); font-size: 17px; -webkit-font-smoothing: antialiased; }
-  h1, h2 { font-family: var(--font-display); text-wrap: balance; font-synthesis-weight: none; font-weight: 400; }
+  h1, h2 { font-family: var(--font-display); text-wrap: balance; font-weight: 600; font-optical-sizing: auto; letter-spacing: -0.02em; }
   /* Small headings read better in the sans at a medium weight. */
   h3 { font-family: var(--font-sans); font-weight: 500; text-wrap: balance; letter-spacing: -0.005em; }
-  .font-display { font-synthesis-weight: none; }
+  .font-display { font-weight: 600; font-optical-sizing: auto; }
   p { text-wrap: pretty; }
   ::selection { background: var(--highlight); color: var(--highlight-foreground); }
 }
