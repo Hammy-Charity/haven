@@ -19,11 +19,18 @@ export async function requestSignInLink(_prev: SignInState, form: FormData): Pro
   if (isDemo) return { message: "Demo mode: email sign-in is switched off. Use a demo account below." };
 
   const sb = await createClient();
-  await sb.auth.signInWithOtp({
+  const { error } = await sb.auth.signInWithOtp({
     email,
     options: { shouldCreateUser: false, emailRedirectTo: platformUrl("/auth/confirm?next=/dashboard") },
   });
-  // Same answer whether or not the email has an account, so nobody can probe who is a member.
+  // An unknown email gets the same answer as a known one, so nobody can probe who is a member.
+  // Other failures (too many emails, outages) are shown so a real member isn't left waiting.
+  if (error && error.code !== "signup_disabled" && error.code !== "otp_disabled") {
+    console.error("sign-in link failed", error.code, error.message);
+    if (error.status === 429 || error.code === "over_email_send_rate_limit")
+      return { message: "Too many sign-in emails were sent in the last hour. Please wait a little and try again." };
+    return { message: "We couldn't send the sign-in email just now. Please try again in a few minutes." };
+  }
   return { sent: true };
 }
 
