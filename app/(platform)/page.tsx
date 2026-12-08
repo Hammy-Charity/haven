@@ -130,7 +130,7 @@ export default async function Home() {
       {/* A quiet quote band */}
       <section>
         <Container className="py-20 text-center sm:py-24">
-          <blockquote className="mx-auto max-w-3xl font-display text-[30px] leading-[1.25] sm:text-[40px]">
+          <blockquote className="mx-auto max-w-3xl text-[28px] leading-[1.3] font-medium tracking-[-0.02em] sm:text-[36px]">
             &ldquo;When someone hears about a good cause, the first thing they do is look it up. What they find decides whether they help.&rdquo;
           </blockquote>
           <p className="eyebrow mt-6 text-primary">Why Givehall exists</p>

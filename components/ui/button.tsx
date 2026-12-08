@@ -7,7 +7,7 @@ type Variant = "default" | "outline" | "ghost" | "light" | "link";
 type Size = "default" | "lg" | "sm";
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[4px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
 
 const variants: Record<Variant, string> = {
   default: "bg-primary text-primary-foreground hover:bg-red-deep",
@@ -18,9 +18,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  default: "h-11 px-6 text-[12.5px]",
-  lg: "h-13 px-8 text-[13px]",
-  sm: "h-9 px-4 text-[11.5px]",
+  default: "h-11 px-6 text-[15px]",
+  lg: "h-13 px-8 text-[16px]",
+  sm: "h-9 px-4 text-[14px]",
 };
 
 export function buttonVariants({

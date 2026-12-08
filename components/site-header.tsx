@@ -53,7 +53,7 @@ export function SiteHeader({ account }: { account?: { href: string; label: strin
 
           <button
             type="button"
-            className="eyebrow inline-flex h-10 items-center rounded-[4px] border-[1.5px] border-ink/80 px-4 md:hidden"
+            className="inline-flex h-10 items-center rounded-full border-[1.5px] border-ink/80 px-4 text-[14px] font-semibold md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpenOn(open ? null : pathname)}

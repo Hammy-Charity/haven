@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Figure } from "@/components/print-picture";
+import { PrintPicture } from "@/components/print-picture";
 import { Container, SampleNote } from "@/components/section";
 import { VerifiedStamp } from "@/components/verified-badge";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { getPublicOrg } from "@/lib/store";
 import { formatDate } from "@/lib/utils";
-import { siteHost, siteUrl, subdomainHost } from "@/lib/domains";
+import { siteUrl, subdomainHost, subdomainsWork } from "@/lib/domains";
 
 export async function generateMetadata(props: PageProps<"/organizations/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
@@ -15,109 +16,135 @@ export async function generateMetadata(props: PageProps<"/organizations/[slug]">
   return org ? { title: org.name, description: org.summary } : {};
 }
 
+/** A member's public profile on Givehall: who they are, proof they were checked, and where to find them. */
 export default async function OrganizationPage(props: PageProps<"/organizations/[slug]">) {
   const { slug } = await props.params;
   const org = await getPublicOrg(slug);
   if (!org) notFound();
 
+  // A short name only reads well when it was chosen on purpose, not just the first word.
+  const callName = org.shortName && org.shortName !== org.name.split(" ")[0] ? org.shortName : org.name;
+  const facts = [org.type, org.founded ? `Since ${org.founded}` : null, org.focus.length ? org.focus.join(", ") : null].filter(Boolean);
+  const website = siteUrl(org);
+
   return (
     <>
-      <Container className="pt-8 pb-16 sm:pt-10 sm:pb-24">
-        <Link href="/organizations" className="text-[14px] font-semibold text-primary hover:underline">
-          ← All organizations
-        </Link>
-
-        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14">
-          <div>
-            <p className="text-[13px] font-bold tracking-wide text-primary uppercase">
-              {org.city}, {org.country}
-            </p>
-            <h1 className="mt-2 text-[44px] leading-[1] font-semibold tracking-[-0.03em] sm:text-[68px]">{org.name}</h1>
-            <div className="mt-5 flex flex-wrap items-center gap-2 border-y border-border py-3 text-[14px]">
-              {org.isPilot && <Badge variant="highlight">Pilot partner</Badge>}
-              <span>{org.type}</span>
-              {org.founded && <span className="text-muted-foreground">· Since {org.founded}</span>}
-              <span className="text-muted-foreground">· {org.focus.join(", ")}</span>
+      {/* Header band */}
+      <section className="border-b border-border bg-secondary">
+        <Container className="pt-8 pb-12 sm:pt-10 sm:pb-16">
+          <Link href="/organizations" className="text-[14px] font-semibold text-primary hover:underline">← All organizations</Link>
+          <div className="mt-8 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="outline" className="rounded-full border-primary/40 bg-background px-3 py-1 text-[13px] font-semibold text-primary">
+                  ✓ Verified member
+                </Badge>
+                {org.isPilot && <Badge variant="highlight" className="rounded-full px-3 py-1 text-[13px]">Pilot partner</Badge>}
+                <span className="text-[14px] text-muted-foreground">{org.city}, {org.country}</span>
+              </div>
+              <h1 className="mt-4 max-w-4xl text-[40px] leading-[1.04] sm:text-[60px]">{org.name}</h1>
+              {facts.length > 0 && <p className="mt-4 text-[16px] text-muted-foreground">{facts.join("  ·  ")}</p>}
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href={website} className={buttonVariants({ size: "lg" })}>Visit their website ↗</a>
+                <a href="#support" className={buttonVariants({ size: "lg", variant: "outline" })}>Ways to support</a>
+              </div>
             </div>
-
-            <Figure
-              scene={org.scene}
-              label={`Print-style illustration for ${org.name}`}
-              className="mt-8"
-              frameClassName="aspect-[16/10]"
-              caption={`Photos from ${org.shortName} will appear here once they share them.`}
-            />
-
-            <p className="dropcap mt-8 text-[19px] leading-[1.7]">{org.story}</p>
-
-            <h2 className="rule-heavy mt-14 pt-4 text-[32px] font-semibold tracking-[-0.02em]">Latest updates</h2>
-            <ol className="mt-2">
-              {org.updates.map((u) => (
-                <li key={u.date + u.title} className="grid gap-1 border-b border-border py-5 sm:grid-cols-[130px_minmax(0,1fr)] sm:gap-6">
-                  <p className="text-[14px] font-bold text-primary">{formatDate(u.date)}</p>
-                  <div>
-                    <h3 className="text-[22px] leading-snug font-semibold">{u.title}</h3>
-                    <p className="mt-1 text-[16px] leading-relaxed text-muted-foreground">{u.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            {org.sample && (
-              <SampleNote className="mt-6">Sample profile: this page will carry {org.shortName}&apos;s own story, photos and updates.</SampleNote>
-            )}
+            <VerifiedStamp className="hidden size-36 md:block lg:size-44" date={formatDate(org.verifiedOn).toUpperCase()} />
           </div>
+        </Container>
+      </section>
 
-          <aside className="space-y-8 lg:sticky lg:top-32 lg:self-start">
-            <div className="border-t border-border pt-4">
-              <p className="text-[14px] font-bold">Their website</p>
-              <a
-                href={siteUrl(org)}
-                className="mt-2 block text-[26px] leading-tight font-semibold break-all underline decoration-primary decoration-2 underline-offset-[6px] hover:text-primary"
-              >
-                {siteHost(org)} ↗
-              </a>
-              <dl className="mt-4 space-y-1.5 text-[14px]">
-                <div className="flex flex-wrap gap-x-2">
-                  <dt className="text-muted-foreground">Free address:</dt>
-                  <dd className="font-semibold break-all">{subdomainHost(org)}</dd>
-                </div>
-                {org.customDomain && (
-                  <div className="flex flex-wrap gap-x-2">
-                    <dt className="text-muted-foreground">Own domain:</dt>
-                    <dd className="font-semibold break-all">
-                      {org.customDomain.host}{" "}
-                      {org.customDomain.status === "pending" ? (
-                        <span className="bg-highlight px-1.5 font-normal text-highlight-foreground">being connected</span>
-                      ) : (
-                        <span className="font-normal text-success">connected</span>
-                      )}
-                    </dd>
-                  </div>
-                )}
-              </dl>
+      <Container className="grid gap-12 py-14 sm:py-16 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="min-w-0">
+          <figure>
+            <div className="aspect-[16/9] overflow-hidden rounded-[var(--radius)] bg-secondary">
+              <PrintPicture scene={org.scene} label={`Illustration for ${org.name}`} />
             </div>
-            <div className="flex items-center gap-5 border-y border-border py-5">
-              <VerifiedStamp className="size-24 shrink-0" />
-              <p className="text-[15px] leading-relaxed">
-                <strong>Verified by Givehall</strong> on {formatDate(org.verifiedOn)}. A person reviewed this organization
-                and spoke with its team before approving it.
+            <figcaption className="mt-2 text-[13px] text-muted-foreground">Photos from {callName} will appear here once they share them.</figcaption>
+          </figure>
+
+          <section className="mt-12">
+            <h2 className="text-[28px] leading-tight sm:text-[32px]">About {callName}</h2>
+            {org.summary && org.summary !== org.story && <p className="mt-4 text-[20px] leading-relaxed font-medium">{org.summary}</p>}
+            <p className="mt-4 text-[17px] leading-[1.75] whitespace-pre-line text-foreground/85">{org.story}</p>
+          </section>
+
+          <section className="mt-14">
+            <h2 className="text-[28px] leading-tight sm:text-[32px]">News from the field</h2>
+            {org.updates.length ? (
+              <ol className="mt-6 space-y-4">
+                {org.updates.map((u) => (
+                  <li key={u.date + u.title} className="rounded-[var(--radius)] border border-border p-6">
+                    <p className="text-[13px] font-semibold text-primary">{formatDate(u.date)}</p>
+                    <h3 className="mt-1.5 text-[20px] leading-snug">{u.title}</h3>
+                    <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">{u.body}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="mt-4 rounded-[var(--radius)] border border-dashed border-border p-6 text-[16px] text-muted-foreground">
+                {callName} hasn&apos;t posted any updates yet. When they share news, photos or milestones, they&apos;ll appear here.
               </p>
-            </div>
-            <div className="bg-primary p-6 text-primary-foreground">
-              <h2 className="font-display text-[28px] leading-tight font-semibold">Support {org.shortName}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed opacity-90">
-                Online giving is being piloted. Soon you will be able to give directly to {org.shortName} with:
-              </p>
-              <ul className="mt-4 border-t border-white/30">
+            )}
+          </section>
+
+          {org.sample && (
+            <SampleNote className="mt-8">Sample profile: this page will carry {callName}&apos;s own story, photos and updates.</SampleNote>
+          )}
+        </div>
+
+        <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+          <section id="support" className="scroll-mt-28 rounded-[var(--radius)] bg-primary p-7 text-primary-foreground">
+            <h2 className="text-[24px] leading-tight">Support this work</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/90">
+              Online giving is coming soon. Gifts will go straight to {callName}&apos;s own account{org.mobileMoney.length ? ", by:" : "."}
+            </p>
+            {org.mobileMoney.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {org.mobileMoney.map((m) => (
-                  <li key={m} className="border-b border-white/30 py-2.5 text-[15px] font-semibold">{m}</li>
+                  <li key={m} className="rounded-full bg-white/15 px-3 py-1 text-[14px] font-medium">{m}</li>
                 ))}
               </ul>
-              <p className="mt-5 inline-block bg-white px-3 py-2 text-[14px] font-semibold text-[#141414]">Giving opens soon</p>
-              <p className="mt-4 text-[13px] opacity-85">Donations go straight to the organization&apos;s own account.</p>
-            </div>
-          </aside>
-        </div>
+            )}
+            <p className="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-[14px] font-semibold text-primary">Giving opens soon</p>
+          </section>
+
+          <section className="rounded-[var(--radius)] border border-border p-7">
+            <h2 className="text-[18px] tracking-[-0.01em]">Their website</h2>
+            <a href={website} className="mt-2 inline-flex items-center gap-1 text-[16px] font-semibold text-primary hover:underline">
+              Open {callName}&apos;s site ↗
+            </a>
+            <dl className="mt-4 space-y-2 text-[14px]">
+              <div>
+                <dt className="text-muted-foreground">Address</dt>
+                <dd className="font-medium break-all">{website.replace(/^https?:\/\//, "")}</dd>
+              </div>
+              {subdomainsWork && (
+                <div>
+                  <dt className="text-muted-foreground">Free address</dt>
+                  <dd className="font-medium break-all">{subdomainHost(org)}</dd>
+                </div>
+              )}
+              {org.customDomain && (
+                <div>
+                  <dt className="text-muted-foreground">Own domain</dt>
+                  <dd className="font-medium break-all">
+                    {org.customDomain.host} <span className="text-muted-foreground">({org.customDomain.status === "pending" ? "being connected" : "connected"})</span>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </section>
+
+          <section className="flex items-center gap-4 rounded-[var(--radius)] border border-border p-6">
+            <VerifiedStamp className="size-20 shrink-0 md:hidden" />
+            <p className="text-[14px] leading-relaxed text-muted-foreground">
+              <strong className="text-foreground">Verified by Givehall on {formatDate(org.verifiedOn)}.</strong> A person reviewed this
+              organization and spoke with its team before approving it.{" "}
+              <Link href="/about" className="font-semibold text-primary hover:underline">How we verify</Link>
+            </p>
+          </section>
+        </aside>
       </Container>
     </>
   );

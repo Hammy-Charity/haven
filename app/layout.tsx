@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Source_Serif_4 } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Headlines: Source Serif 4 at display size, semibold: classic and steady, never fragile.
-// Text, small headings and buttons: Figtree, a warm, highly legible sans.
-const heading = Source_Serif_4({ variable: "--font-heading", subsets: ["latin"], axes: ["opsz"] });
-const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
+// One family throughout: Plus Jakarta Sans. Bold and tightly spaced for headlines,
+// regular for reading. Modern, warm and professional, and easy on small screens.
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: `${site.name}: ${site.tagline}`, template: `%s · ${site.name}` },
@@ -17,7 +16,7 @@ export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable} h-full`}>
+    <html lang="en" className={`${jakarta.variable} h-full`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
