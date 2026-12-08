@@ -11,7 +11,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const nav = [
     ...(seesOrgs ? [{ href: "/admin", label: "Overview" }] : []),
     { href: "/admin/applications", label: "Applications" },
-    ...(seesOrgs ? [{ href: "/admin/organizations", label: "Organizations" }, { href: "/admin/team", label: "Team & activity" }] : []),
+    ...(seesOrgs ? [{ href: "/admin/organizations", label: "Organizations" }, { href: "/admin/blog", label: "Blog" }, { href: "/admin/team", label: "Team & activity" }] : []),
   ];
   return (
     <AppShell label="Admin" title="Givehall admin" demo={isDemo} meta={<>Signed in as {me.email} · {roleLabel[me.role]}</>} nav={nav}>

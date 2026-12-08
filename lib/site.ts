@@ -17,5 +17,6 @@ export const site = {
     { href: "/mission", label: "Mission & vision" },
     { href: "/organizations", label: "Organizations" },
     { href: "/team", label: "Team" },
+    { href: "/blog", label: "Blog" },
   ],
 } as const;

@@ -5,8 +5,9 @@ import "server-only";
 import { isDemo } from "@/lib/env";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { getOrganization, organizations, type Organization } from "@/data/organizations";
+import { samplePosts } from "@/data/blog";
 import { sampleApplications, sampleAudit, sampleDonations, sampleOrgAccounts, sampleOrgPrivate, sampleTeam, sampleVisits } from "@/data/mock";
-import type { AdminRole, Application, AuditEntry, Donation, OrgAccount, OrgPrivate, OrgSecurity, Ranked, TeamMember, VisitDay } from "@/lib/types";
+import type { AdminRole, Application, BlogPost, AuditEntry, Donation, OrgAccount, OrgPrivate, OrgSecurity, Ranked, TeamMember, VisitDay } from "@/lib/types";
 
 /* ------------------------------------------------------------ organizations */
 
@@ -334,4 +335,47 @@ export async function logAction(actor: { userId: string; name: string }, action:
   let org_id: string | null = null;
   if (orgSlug) org_id = (await sb.from("organizations").select("id").eq("slug", orgSlug).single()).data?.id ?? null;
   await sb.from("admin_audit").insert({ actor_id: actor.userId, actor_name: actor.name, action, target, org_id, details });
+}
+
+/* ------------------------------------------------------------ blog */
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const postFromRow = (r: any): BlogPost => ({
+  id: r.id,
+  slug: r.slug,
+  title: r.title,
+  excerpt: r.excerpt ?? "",
+  body: r.body ?? "",
+  coverScene: r.cover_scene ?? "community",
+  authorName: r.author_name ?? "The Givehall team",
+  status: r.status,
+  publishedAt: r.published_at ?? undefined,
+  updatedAt: r.updated_at ?? undefined,
+});
+
+/** Published posts, newest first. With all: drafts too (the team only; row level security decides). */
+export async function listPosts(opts: { all?: boolean } = {}): Promise<BlogPost[]> {
+  if (isDemo) return samplePosts;
+  const sb = await createClient();
+  let q = sb.from("blog_posts").select("*").order("published_at", { ascending: false, nullsFirst: true });
+  if (!opts.all) q = q.eq("status", "published").lte("published_at", new Date().toISOString());
+  const { data } = await q;
+  return (data ?? []).map(postFromRow);
+}
+
+export async function getPost(slug: string, opts: { all?: boolean } = {}): Promise<BlogPost | null> {
+  if (isDemo) return samplePosts.find((p) => p.slug === slug) ?? null;
+  if (!/^[a-z0-9-]{3,90}$/.test(slug)) return null;
+  const sb = await createClient();
+  let q = sb.from("blog_posts").select("*").eq("slug", slug);
+  if (!opts.all) q = q.eq("status", "published");
+  const { data } = await q.maybeSingle();
+  return data ? postFromRow(data) : null;
+}
+
+export async function getPostById(id: string): Promise<BlogPost | null> {
+  if (isDemo) return samplePosts.find((p) => p.id === id) ?? null;
+  const sb = await createClient();
+  const { data } = await sb.from("blog_posts").select("*").eq("id", id).maybeSingle();
+  return data ? postFromRow(data) : null;
 }

@@ -14,6 +14,8 @@ const rules = {
   viewOrgData: ["owner", "staff"],
   /** Edit organizations, hide updates, manage their sign-ins, publish or pause sites. */
   editOrgs: ["owner", "staff"],
+  /** Write, publish and remove blog posts. */
+  writeBlog: ["owner", "staff"],
   /** Put volunteers on an organization to research it. */
   assignVolunteers: ["owner", "staff"],
   /** Choose which staff may approve which organizations. */

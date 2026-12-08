@@ -62,3 +62,18 @@ export const orgTitles = ["President", "Vice president", "Secretary", "Treasurer
 export type AuditEntry = { id: string; at: string; actor: string; action: string; target?: string; orgSlug?: string };
 /** Private details only the Givehall team sees. */
 export type OrgPrivate = OrgSecurity & { status: "onboarding" | "live" | "paused"; interviewNotes?: string; applicationId?: string; hiddenUpdates: string[] };
+
+export type BlogPost = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  /** Plain text. Blank lines separate paragraphs; "## " starts a heading; "- " starts a list item; "> " a quote. */
+  body: string;
+  coverScene: string;
+  authorName: string;
+  status: "draft" | "published";
+  publishedAt?: string;
+  updatedAt?: string;
+  sample?: boolean;
+};

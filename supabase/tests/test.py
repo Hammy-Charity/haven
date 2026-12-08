@@ -82,6 +82,13 @@ check("frozen org can't post updates", "service", f"update organizations set fro
 check("member posts updates when not frozen", "member", f"insert into impact_updates (org_id,title,body) values ('{ORG}','Hello','x'); select 1", "1")
 check("staff freeze an organization", "staff", upd("organizations", "frozen_at=now()", f"id='{ORG}'"), "1")
 
+# blog
+check("public reads published posts", "service", "insert into blog_posts (slug,title,status,published_at) values ('p-1','Post','published',now()-interval '1 minute'), ('d-1','Draft','draft',null); set role anon; select set_config('request.jwt.claims','{\"role\":\"anon\"}',false); " + cnt("blog_posts"), "1")
+check("public can't write posts", "anon", "insert into blog_posts (slug,title) values ('x-1','Nope')", "ERROR")
+check("volunteer can't write posts", "vol", "insert into blog_posts (slug,title) values ('x-2','Nope')", "ERROR")
+check("staff write posts", "staff", "insert into blog_posts (slug,title) values ('x-3','Yes'); select 1", "1")
+check("member can't write posts", "member", "insert into blog_posts (slug,title) values ('x-4','Nope')", "ERROR")
+
 # public
 check("anyone can apply", "anon", "insert into applications (org_name,country,city,org_type,mission,contact_name,email,phone) values ('N','K','C','T','m','c','e@x','1'); select 1", "1")
 check("an application can't arrive pre-approved", "anon", "insert into applications (org_name,country,city,org_type,mission,contact_name,email,phone,status) values ('N','K','C','T','m','c','e@x','1','approved')", "ERROR")
