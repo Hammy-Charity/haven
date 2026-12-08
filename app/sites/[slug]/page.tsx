@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Figure } from "@/components/print-picture";
 import { Container, Kicker, SampleNote } from "@/components/section";
 import { VerifiedStamp } from "@/components/verified-badge";
-import { getOrganization, organizations } from "@/data/organizations";
+import { getSiteOrg } from "@/lib/store";
 import { platformUrl, siteHost } from "@/lib/domains";
 import { site } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
@@ -13,13 +13,9 @@ import { formatDate } from "@/lib/utils";
  * (e.g. tumaini.haven.example) by proxy.ts. Same newspaper style as Haven,
  * but the organization is the masthead. One page, light enough for any phone.
  */
-export function generateStaticParams() {
-  return organizations.map((o) => ({ slug: o.slug }));
-}
-
 export async function generateMetadata(props: PageProps<"/sites/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const org = getOrganization(slug);
+  const org = await getSiteOrg(slug);
   return org
     ? { title: { absolute: `${org.name} · ${org.city}, ${org.country}` }, description: org.summary }
     : {};
@@ -27,7 +23,7 @@ export async function generateMetadata(props: PageProps<"/sites/[slug]">): Promi
 
 export default async function OrgWebsite(props: PageProps<"/sites/[slug]">) {
   const { slug } = await props.params;
-  const org = getOrganization(slug);
+  const org = await getSiteOrg(slug);
   if (!org) notFound();
 
   const profile = platformUrl(`/organizations/${org.slug}`);

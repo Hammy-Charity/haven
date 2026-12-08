@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
 import { OrgDirectory } from "@/components/org-directory";
 import { Container, PageIntro, SampleNote } from "@/components/section";
-import { countries, organizations } from "@/data/organizations";
+import { listPublicOrgs } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Organizations" };
 
-export default function OrganizationsPage() {
+export default async function OrganizationsPage() {
+  const organizations = await listPublicOrgs();
+  const countries = Array.from(new Set(organizations.map((o) => o.country))).sort();
   return (
     <>
       <PageIntro kicker="Organizations" title="The organizations we have verified.">
@@ -16,10 +18,18 @@ export default function OrganizationsPage() {
         </p>
       </PageIntro>
       <Container className="pb-16 sm:pb-24">
-        <OrgDirectory organizations={organizations} countries={countries} />
-        <SampleNote className="mt-6">
-          Sample listings: names, places and updates are placeholders until each organization shares its real details.
-        </SampleNote>
+        {organizations.length > 0 ? (
+          <OrgDirectory organizations={organizations} countries={countries} />
+        ) : (
+          <p className="border-y border-border py-10 text-[17px] text-muted-foreground">
+            Our first member organizations are being verified now. Their pages will appear here as soon as they go live.
+          </p>
+        )}
+        {organizations.some((o) => o.sample) && (
+          <SampleNote className="mt-6">
+            Sample listings: names, places and updates are placeholders until each organization shares its real details.
+          </SampleNote>
+        )}
       </Container>
       <CtaBand />
     </>

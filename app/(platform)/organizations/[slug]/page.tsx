@@ -5,23 +5,19 @@ import { Figure } from "@/components/print-picture";
 import { Container, SampleNote } from "@/components/section";
 import { VerifiedStamp } from "@/components/verified-badge";
 import { Badge } from "@/components/ui/badge";
-import { getOrganization, organizations } from "@/data/organizations";
+import { getPublicOrg } from "@/lib/store";
 import { formatDate } from "@/lib/utils";
 import { siteHost, siteUrl, subdomainHost } from "@/lib/domains";
 
-export function generateStaticParams() {
-  return organizations.map((o) => ({ slug: o.slug }));
-}
-
 export async function generateMetadata(props: PageProps<"/organizations/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const org = getOrganization(slug);
+  const org = await getPublicOrg(slug);
   return org ? { title: org.name, description: org.summary } : {};
 }
 
 export default async function OrganizationPage(props: PageProps<"/organizations/[slug]">) {
   const { slug } = await props.params;
-  const org = getOrganization(slug);
+  const org = await getPublicOrg(slug);
   if (!org) notFound();
 
   return (

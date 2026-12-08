@@ -61,6 +61,46 @@ export async function listOrgs(): Promise<(Organization & { status: string })[]>
   return (data ?? []).map((r) => ({ ...fromRow(r as OrgRow), status: (r as { status: string }).status }));
 }
 
+/* ------------------------------------------------------------ public pages and member websites */
+// What the public sees: in demo mode the sample organizations, otherwise live organizations
+// from the database (row-level security only returns live ones to visitors).
+
+const PUBLIC_COLUMNS = "*, impact_updates(id, date, title, body, photo_path, hidden)";
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const publicFromRow = (r: any) =>
+  fromRow(r as OrgRow, ((r.impact_updates ?? []) as { id: string; date: string; title: string; body: string; hidden: boolean }[])
+    .filter((u) => !u.hidden)
+    .sort((a, b) => (a.date < b.date ? 1 : -1)));
+
+export async function listPublicOrgs(): Promise<Organization[]> {
+  if (isDemo) return organizations;
+  const sb = await createClient();
+  const { data } = await sb.from("organizations").select(PUBLIC_COLUMNS).eq("status", "live").order("verified_on", { ascending: false });
+  return (data ?? []).map(publicFromRow);
+}
+
+export async function getPublicOrg(slug: string): Promise<Organization | null> {
+  if (isDemo) return getOrganization(slug) ?? null;
+  const sb = await createClient();
+  const { data } = await sb.from("organizations").select(PUBLIC_COLUMNS).eq("slug", slug).eq("status", "live").maybeSingle();
+  return data ? publicFromRow(data) : null;
+}
+
+/** For member websites: `key` is a subdomain, a slug, or (when it has a dot) the organization's own domain. */
+export async function getSiteOrg(key: string): Promise<Organization | null> {
+  const k = decodeURIComponent(key).toLowerCase();
+  if (!/^[a-z0-9][a-z0-9.-]{0,252}$/.test(k)) return null;
+  if (isDemo) {
+    return organizations.find((o) => o.subdomain === k || o.slug === k || (o.customDomain?.status === "active" && o.customDomain.host === k)) ?? null;
+  }
+  const sb = await createClient();
+  const q = sb.from("organizations").select(PUBLIC_COLUMNS).eq("status", "live");
+  const { data } = k.includes(".")
+    ? await q.eq("custom_domain", k).eq("custom_domain_status", "active").maybeSingle()
+    : await q.or(`subdomain.eq.${k},slug.eq.${k}`).limit(1).maybeSingle();
+  return data ? publicFromRow(data) : null;
+}
+
 /* ------------------------------------------------------------ applications */
 
 export async function listApplications(): Promise<Application[]> {

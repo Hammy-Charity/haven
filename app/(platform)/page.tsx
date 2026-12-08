@@ -5,7 +5,7 @@ import { Figure } from "@/components/print-picture";
 import { Container, Kicker, SampleNote, SectionHead } from "@/components/section";
 import { VerifiedStamp } from "@/components/verified-badge";
 import { buttonVariants } from "@/components/ui/button";
-import { organizations } from "@/data/organizations";
+import { listPublicOrgs } from "@/lib/store";
 
 const promises = [
   ["Free", "No setup fee, no monthly plan, no cut of donations. Ever."],
@@ -47,7 +47,8 @@ const steps = [
   ["Go live", "We help you publish your story, photos and contacts. Then you post updates whenever you like."],
 ];
 
-export default function Home() {
+export default async function Home() {
+  const organizations = (await listPublicOrgs()).slice(0, 6);
   return (
     <>
       {/* Front page */}
@@ -152,10 +153,14 @@ export default function Home() {
           <p>Our first member and pilot partner is in Uganda.</p>
         </SectionHead>
         <div className="mt-8 border-b border-ink md:ml-[232px]">
-          {organizations.map((org) => <OrgRow key={org.slug} org={org} />)}
+          {organizations.length > 0 ? (
+            organizations.map((org) => <OrgRow key={org.slug} org={org} />)
+          ) : (
+            <p className="py-6 text-[17px] text-muted-foreground">Our first members are being verified now.</p>
+          )}
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 md:ml-[232px]">
-          <SampleNote>Sample listings while we collect each organization&apos;s real story and photos.</SampleNote>
+          {organizations.some((o) => o.sample) ? <SampleNote>Sample listings while we collect each organization&apos;s real story and photos.</SampleNote> : <span />}
           <Link href="/organizations" className={buttonVariants({ variant: "link" })}>All organizations</Link>
         </div>
       </Container>
