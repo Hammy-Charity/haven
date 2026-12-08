@@ -36,7 +36,7 @@ export default async function SignInPage(props: PageProps<"/sign-in">) {
       </div>
 
       <aside className="space-y-8 lg:pt-16">
-        <div className="border-t-[3px] border-ink pt-4">
+        <div className="border-t border-border pt-4">
           <h2 className="text-[24px] font-semibold">Not a member yet?</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
             Accounts are created by our team when an organization is approved, so there is no sign-up form. Start with an
@@ -51,13 +51,13 @@ export default async function SignInPage(props: PageProps<"/sign-in">) {
             <p className="mt-1 text-[14px]">Sample data only. Open the dashboard as:</p>
             <form action={demoSignIn} className="mt-4 flex flex-col gap-2">
               {organizations.map((o) => (
-                <button key={o.slug} name="as" value={o.slug} className="flex h-11 items-center justify-between border-2 border-[#141414] bg-white px-4 text-left text-[15px] font-semibold hover:bg-[#141414] hover:text-white">
+                <button key={o.slug} name="as" value={o.slug} className="flex h-11 items-center justify-between rounded-[4px] border-[1.5px] border-[#141414] bg-white px-4 text-left text-[15px] font-semibold hover:bg-[#141414] hover:text-white">
                   {o.name} <span aria-hidden="true">→</span>
                 </button>
               ))}
               <p className="mt-3 text-[14px] font-semibold">Or the Givehall team as:</p>
               {[["admin", "Owner (you)"], ["admin:staff", "Staff member"], ["admin:volunteer", "Volunteer"]].map(([v, label]) => (
-                <button key={v} name="as" value={v} className="flex h-11 items-center justify-between bg-[#141414] px-4 text-left text-[15px] font-semibold text-white hover:bg-primary">
+                <button key={v} name="as" value={v} className="flex h-11 items-center justify-between rounded-[4px] bg-night px-4 text-left text-[15px] font-semibold text-white hover:bg-primary">
                   {label} <span aria-hidden="true">→</span>
                 </button>
               ))}

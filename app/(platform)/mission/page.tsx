@@ -25,16 +25,16 @@ export default function MissionPage() {
     <>
       <PageIntro kicker="Mission & vision" title="Why Givehall exists, and where we are going." />
 
-      <section className="border-y-[3px] border-ink">
+      <section className="border-y border-border">
         <Container className="grid md:grid-cols-2">
-          <div className="py-12 md:border-r md:border-ink md:pr-10 sm:py-16">
+          <div className="py-12 md:border-r md:border-border md:pr-10 sm:py-16">
             <Kicker>Our mission</Kicker>
             <p className="mt-6 font-display text-[30px] leading-[1.15] font-medium tracking-[-0.015em] sm:text-[38px]">
               To give small nonprofits a free, trusted home online, so they can show their work, reach the people who
               want to help, and receive support with ease.
             </p>
           </div>
-          <div className="border-t border-ink py-12 sm:py-16 md:border-t-0 md:pl-10">
+          <div className="border-t border-border py-12 sm:py-16 md:border-t-0 md:pl-10">
             <Kicker>Our vision</Kicker>
             <p className="mt-6 font-display text-[30px] leading-[1.15] font-medium tracking-[-0.015em] sm:text-[38px]">
               A world where no good organization goes <em className="text-primary">unseen or unsupported</em> because it
@@ -63,7 +63,7 @@ export default function MissionPage() {
           <SectionHead label="Our values" title="How we make decisions." />
           <dl className="mt-8 md:ml-[232px]">
             {values.map((v) => (
-              <div key={v.title} className="grid gap-2 border-t border-ink py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:gap-8">
+              <div key={v.title} className="grid gap-2 border-t border-border py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:gap-8">
                 <dt className="font-display text-[24px] leading-tight font-semibold">{v.title}</dt>
                 <dd className="text-[16px] leading-relaxed text-muted-foreground">{v.body}</dd>
               </div>
@@ -76,8 +76,8 @@ export default function MissionPage() {
         <SectionHead label="The road ahead" title="One pilot first. Then more, carefully." />
         <ol className="mt-10 md:ml-[232px]">
           {roadmap.map((r, i) => (
-            <li key={r.title} className="relative grid gap-2 border-l-[3px] border-ink/15 pb-10 pl-7 last:pb-0 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-6">
-              <span aria-hidden="true" className={`absolute top-1.5 -left-[9px] size-[15px] ${i === 0 ? "bg-primary" : "border-[3px] border-ink bg-background"}`} />
+            <li key={r.title} className="relative grid gap-2 border-l border-border pb-10 pl-7 last:pb-0 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-6">
+              <span aria-hidden="true" className={`absolute top-1.5 -left-[9px] size-[15px] ${i === 0 ? "bg-primary" : "border border-border bg-background"}`} />
               <p className={`text-[14px] font-bold ${i === 0 ? "text-primary" : ""}`}>{r.when}</p>
               <div>
                 <h3 className="text-[26px] leading-tight font-semibold">{r.title}</h3>

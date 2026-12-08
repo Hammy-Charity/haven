@@ -96,7 +96,7 @@ export default function AboutPage() {
           <SectionHead label="What we believe" title="Four things we won't compromise on." />
           <div className="mt-8 grid gap-x-10 md:ml-[232px] sm:grid-cols-2">
             {beliefs.map((b) => (
-              <div key={b.title} className="border-t border-ink py-6">
+              <div key={b.title} className="border-t border-border py-6">
                 <h3 className="text-[24px] leading-tight font-semibold">{b.title}</h3>
                 <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">{b.body}</p>
               </div>
@@ -123,9 +123,9 @@ export default function AboutPage() {
         <SectionHead label="Questions" title="What people ask us most.">
           <p>Something else on your mind? Write to us and a person will answer.</p>
         </SectionHead>
-        <div className="mt-8 border-b border-ink md:ml-[232px]">
+        <div className="mt-8 border-b border-border md:ml-[232px]">
           {faqs.map((f) => (
-            <details key={f.q} className="group border-t border-ink">
+            <details key={f.q} className="group border-t border-border">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-[22px] leading-snug font-semibold [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <span aria-hidden="true" className="font-sans text-3xl leading-none font-light text-primary transition-transform group-open:rotate-45">+</span>

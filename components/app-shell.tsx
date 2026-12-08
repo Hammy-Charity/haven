@@ -29,7 +29,7 @@ export function AppShell({
           Demo mode with sample data. Nothing you do here is saved or sent.
         </p>
       )}
-      <header className="border-b-[3px] border-ink print:hidden">
+      <header className="border-b border-border print:hidden">
         <Container className="flex h-14 items-center justify-between gap-4 lg:max-w-7xl">
           <Link href="/" className="flex items-baseline gap-3">
             <Logo className="text-[24px]" />
@@ -69,7 +69,7 @@ export function AppShell({
 export function Panel({ title, action, children, className }: { title: string; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
     <section className={className}>
-      <div className="flex items-baseline justify-between gap-4 border-t-[3px] border-ink pt-3">
+      <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3">
         <h2 className="text-[22px] font-semibold tracking-[-0.01em]">{title}</h2>
         {action}
       </div>

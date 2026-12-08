@@ -6,7 +6,7 @@ export function VerifiedBadge({ className, label = "Verified" }: { className?: s
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 border-[1.5px] border-primary px-1.5 py-px text-[12px] font-bold tracking-wide text-primary uppercase whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-[4px] border border-primary/70 px-2 py-0.5 text-[11.5px] font-semibold tracking-[0.12em] text-primary uppercase whitespace-nowrap",
         className,
       )}
       title="Reviewed and approved by Givehall"
@@ -43,8 +43,8 @@ export function VerifiedStamp({ className, date, animate = false }: { className?
       <g filter={`url(#r-${id})`} fill="none" stroke="currentColor">
         <circle cx="100" cy="100" r="94" strokeWidth="5" />
         <circle cx="100" cy="100" r="56" strokeWidth="2.5" />
-        <text fill="currentColor" stroke="none" fontFamily="var(--font-body), sans-serif" fontWeight="800" fontSize="17" letterSpacing="2.6">
-          <textPath href={`#c-${id}`}>VERIFIED BY HAVEN · VERIFIED BY HAVEN ·</textPath>
+        <text fill="currentColor" stroke="none" fontFamily="var(--font-body), sans-serif" fontWeight="800" fontSize="13" letterSpacing="1">
+          <textPath href={`#c-${id}`} textLength="446" lengthAdjust="spacing">VERIFIED BY GIVEHALL · VERIFIED BY GIVEHALL ·</textPath>
         </text>
         <path d="m74 98 18 18 36-38" strokeWidth="11" strokeLinecap="square" />
         {date && (

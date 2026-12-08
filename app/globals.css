@@ -1,7 +1,8 @@
 /*
-  Givehall (placeholder name) theme: "Newsprint & Cardinal"
-  Soft paper white, ink-black type, cardinal red as the one spot ink,
-  and a highlighter yellow used sparingly for marks and notes.
+  Givehall theme: "Warm hall"
+  Clean white pages with lots of air, an elegant serif for headlines, a calm
+  sans for reading, warm charcoal bands for emphasis and cardinal red as the
+  one accent (buttons, labels, the stamp). Soft gold appears only in pictures.
   For Next.js + Tailwind CSS v4 + shadcn/ui.
   Contrast: ink on white 18.4:1, red on white 6.9:1, white on red 6.9:1,
   muted grey on white 6.6:1, ink on highlighter 15:1.
@@ -11,34 +12,36 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.125rem;               /* nearly square: print, not app */
+  --radius: 0.5rem;                 /* softly rounded cards and pictures */
 
-  --background: #FCFBF7;            /* soft paper white: less glare than pure white */
-  --foreground: #141414;            /* ink */
+  --background: #FFFFFF;
+  --foreground: #1D1B1A;            /* warm near-black */
   --card: #FFFFFF;
-  --card-foreground: #141414;
+  --card-foreground: #1D1B1A;
   --popover: #FFFFFF;
-  --popover-foreground: #141414;
+  --popover-foreground: #1D1B1A;
 
   --primary: #BA0C2F;               /* cardinal red: the spot ink */
   --primary-foreground: #FFFFFF;
-  --secondary: #F3F1EB;             /* newsprint grey */
-  --secondary-foreground: #141414;
-  --muted: #F3F1EB;
-  --muted-foreground: #5A5A5A;
-  --accent: #F3F1EB;
-  --accent-foreground: #141414;
+  --secondary: #F7F4F0;             /* warm stone, for quiet bands */
+  --secondary-foreground: #1D1B1A;
+  --muted: #F7F4F0;
+  --muted-foreground: #5F5A55;
+  --accent: #F7F4F0;
+  --accent-foreground: #1D1B1A;
   --destructive: #BA0C2F;
   --destructive-foreground: #FFFFFF;
-  --border: #E3E0D9;                /* hairline */
-  --input: #CFCBC2;
+  --border: #ECE7E1;                /* hairline */
+  --input: #D6D0C8;
   --ring: #BA0C2F;
 
   /* Givehall-specific */
-  --ink: #141414;                   /* heavy rules, footer */
+  --ink: #1D1B1A;                   /* dark text and rules */
+  --night: #1F1B1A;                 /* warm charcoal bands and footer */
   --red-deep: #8A0A23;              /* hover on red */
-  --highlight: #FFE066;             /* highlighter: tags, notes, selection */
-  --highlight-foreground: #141414;
+  --highlight: #FCE9B6;             /* soft gold: tags and notes */
+  --highlight-foreground: #1D1B1A;
+  --gold: #F2C14E;                  /* pictures only */
   --success: #1F7A3F;
 }
 
@@ -96,6 +99,8 @@
   --color-ring: var(--ring);
 
   --color-ink: var(--ink);
+  --color-night: var(--night);
+  --color-gold: var(--gold);
   --color-red-deep: var(--red-deep);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
@@ -109,23 +114,17 @@
   * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; }
   body { @apply bg-background text-foreground; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; font-synthesis-weight: none; }
+  .font-display { font-synthesis-weight: none; }
+  p { text-wrap: pretty; }
   ::selection { background: var(--highlight); color: var(--highlight-foreground); }
 }
 
-/* Editorial helpers */
-@utility rule-heavy { border-top: 3px solid var(--ink); }
-@utility dropcap {
-  &::first-letter {
-    float: left;
-    font-family: var(--font-display);
-    font-size: 4.1em;
-    line-height: 0.82;
-    font-weight: 600;
-    color: var(--primary);
-    padding: 0.06em 0.1em 0 0;
-  }
-}
+/* Helpers */
+@utility rule-heavy { border-top: 1px solid var(--border); }
+@utility dropcap { display: block; }
+/* Small uppercase label with wide letter spacing, used above headlines and on buttons. */
+@utility eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

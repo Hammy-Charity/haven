@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Public_Sans } from "next/font/google";
+import { Figtree, Fraunces } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const heading = Newsreader({ variable: "--font-heading", subsets: ["latin"], axes: ["opsz"] });
-const body = Public_Sans({ variable: "--font-body", subsets: ["latin"] });
+// Headlines: Fraunces at a light-regular weight only, so every heading stays elegant.
+const heading = Fraunces({ variable: "--font-heading", subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"] });
+const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: `${site.name}: ${site.tagline}`, template: `%s · ${site.name}` },

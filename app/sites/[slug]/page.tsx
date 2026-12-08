@@ -57,7 +57,7 @@ export default async function OrgWebsite(props: PageProps<"/sites/[slug]">) {
           <p className="text-[13px] font-bold tracking-wide text-primary uppercase">{org.city}, {org.country}</p>
           <h1 className="mt-2 text-[48px] leading-[0.95] font-semibold tracking-[-0.035em] sm:text-[88px]">{org.name}</h1>
         </Container>
-        <div className="h-[3px] bg-ink" />
+        <div className="h-px bg-border" />
         <Container className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-[14px]">
           <span className="font-semibold">{org.type}</span>
           {org.founded && <span className="text-muted-foreground">Since {org.founded}</span>}
@@ -102,7 +102,7 @@ export default async function OrgWebsite(props: PageProps<"/sites/[slug]">) {
           </div>
 
           <aside className="space-y-8 lg:sticky lg:top-8 lg:self-start">
-            <section className="bg-primary p-6 text-primary-foreground">
+            <section className="rounded-[var(--radius)] bg-primary p-7 text-primary-foreground">
               <h2 className="font-display text-[30px] leading-tight font-semibold">Support our work</h2>
               <p className="mt-2 text-[15px] leading-relaxed opacity-90">
                 Online giving is being set up. Soon you will be able to give to {org.shortName} directly with:
@@ -115,7 +115,7 @@ export default async function OrgWebsite(props: PageProps<"/sites/[slug]">) {
               <p className="mt-5 inline-block bg-white px-3 py-2 text-[14px] font-semibold text-[#141414]">Giving opens soon</p>
             </section>
 
-            <section className="border-y-[3px] border-ink py-5">
+            <section className="border-y border-border py-5">
               <h2 className="font-display text-[26px] font-semibold">Get in touch</h2>
               {org.contact ? (
                 <dl className="mt-3 space-y-2 text-[15px]">
@@ -136,7 +136,7 @@ export default async function OrgWebsite(props: PageProps<"/sites/[slug]">) {
         </Container>
       </main>
 
-      <footer className="mt-auto bg-[#141414] text-[#F2F0EB]">
+      <footer className="mt-auto bg-night text-[#F4EFEA]">
         <Container className="flex flex-col gap-3 py-8 text-[14px] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date(`${org.verifiedOn}T00:00:00Z`).getUTCFullYear()} {org.name}</p>
           <p className="text-[#B0ADA6]">

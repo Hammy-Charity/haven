@@ -49,11 +49,11 @@ export function OrgDirectory({ organizations, countries }: { organizations: Orga
       </p>
 
       {shown.length > 0 ? (
-        <div className="border-b border-ink">
+        <div className="border-b border-border">
           {shown.map((org) => <OrgRow key={org.slug} org={org} />)}
         </div>
       ) : (
-        <div className="border-t border-ink py-12">
+        <div className="border-t border-border py-12">
           <p className="font-display text-2xl font-semibold">No organizations match that search yet.</p>
           <p className="mt-1 text-muted-foreground">Try another word, or choose All countries.</p>
         </div>

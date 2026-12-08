@@ -1,21 +1,23 @@
 import Link from "next/link";
 import { Container } from "@/components/section";
+import { buttonVariants } from "@/components/ui/button";
 
+/** Closing invitation: one calm, centred ask. */
 export function CtaBand() {
   return (
-    <section className="border-t-[6px] border-primary bg-[#141414] text-[#F2F0EB]">
-      <Container className="grid gap-8 py-14 sm:py-20 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end">
-        <h2 className="text-[40px] leading-[1.02] font-semibold tracking-[-0.025em] sm:text-[60px]">
-          Do you run a small nonprofit? We would like to meet you.
+    <section className="bg-night text-[#F4EFEA]">
+      <Container className="py-20 text-center sm:py-28">
+        <p className="eyebrow text-[#FF8FA3]">Charities · Foundations · Community groups</p>
+        <h2 className="mx-auto mt-5 max-w-3xl text-[40px] leading-[1.08] font-normal tracking-[-0.02em] sm:text-[58px]">
+          Doing good work without a home online? Come in.
         </h2>
-        <div>
-          <p className="text-[17px] leading-relaxed text-[#C9C6BF]">
-            Charity, foundation, children&apos;s home, school or community group: if you do real work and need a home online,
-            apply. It is free, and a person reads every application.
-          </p>
-          <Link href="/apply" className="mt-6 inline-flex h-13 items-center bg-primary px-7 text-base font-semibold text-white hover:bg-red-deep">
-            Apply to join →
-          </Link>
+        <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-[#CFC7C0]">
+          Charity, scholarship foundation, children&apos;s home, school or community group: if you do real work and need a
+          trusted website, apply. It is free, and a person reads every application.
+        </p>
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <Link href="/apply" className={buttonVariants({ size: "lg" })}>Apply to join</Link>
+          <Link href="/about" className={buttonVariants({ size: "lg", variant: "outline", className: "border-white/60 text-white hover:bg-white hover:text-ink" })}>How it works</Link>
         </div>
       </Container>
     </section>

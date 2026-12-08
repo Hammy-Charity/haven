@@ -37,7 +37,7 @@ export function ApplyForm() {
 
   if (done) {
     return (
-      <div className="border-y-[3px] border-ink py-8 sm:py-10" role="status">
+      <div className="border-y border-border py-8 sm:py-10" role="status">
         <VerifiedStamp className="size-24" date="RECEIVED" />
         <h2 className="mt-6 text-[36px] leading-[1.05] font-semibold tracking-[-0.02em]">Thank you. Your application is in.</h2>
         <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">
@@ -159,7 +159,7 @@ export function ApplyForm() {
         </Field>
       </fieldset>
 
-      <div className="space-y-6 border-t-[3px] border-ink pt-8">
+      <div className="space-y-6 border-t border-border pt-8">
         <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed">
           <input type="checkbox" name="consent" required className="mt-1 size-5 shrink-0 accent-[var(--primary)]" />
           <span>

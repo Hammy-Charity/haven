@@ -33,10 +33,10 @@ export function PrintPicture({
   const dense = `url(#d-${id})`;
   const light = `url(#l-${id})`;
   const red = "var(--primary)";
-  const yellow = "var(--highlight)";
+  const yellow = "var(--gold)";
 
   return (
-    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label} className={cn("block h-full w-full bg-[#FFFEFB]", className)}>
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label} className={cn("block h-full w-full bg-[#FBF7F2]", className)}>
       <defs>
         <pattern id={`d-${id}`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
           <circle cx="2.5" cy="2.5" r="1.9" fill={red} />
@@ -128,7 +128,7 @@ export function PrintPicture({
   );
 }
 
-/** A picture with a newspaper-style caption underneath. */
+/** A picture with a short caption underneath. */
 export function Figure({
   scene,
   label,
@@ -144,7 +144,7 @@ export function Figure({
 }) {
   return (
     <figure className={className}>
-      <div className={cn("overflow-hidden border border-ink", frameClassName)}>
+      <div className={cn("overflow-hidden rounded-[var(--radius)] bg-secondary", frameClassName)}>
         <PrintPicture scene={scene} label={label} />
       </div>
       <figcaption className="mt-2 text-[13px] leading-snug text-muted-foreground">{caption}</figcaption>

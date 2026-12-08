@@ -9,7 +9,7 @@ export function SignInForm() {
   const [state, action, pending] = useActionState<SignInState, FormData>(requestSignInLink, {});
   if (state.sent) {
     return (
-      <div className="border-y-[3px] border-ink py-6" role="status">
+      <div className="border-y border-border py-6" role="status">
         <h2 className="text-[28px] font-semibold">Check your email.</h2>
         <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">
           If that address belongs to a Givehall member, a sign-in link is on its way. It works once and expires after an

@@ -22,7 +22,7 @@ export default function TeamPage() {
         <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 md:ml-[232px] lg:ml-0">
           {team.map((p, i) => (
             <article key={p.role}>
-              <div className="aspect-[5/4] overflow-hidden border border-ink sm:aspect-[4/5]">
+              <div className="aspect-[5/4] overflow-hidden border border-border sm:aspect-[4/5]">
                 <PrintPicture scene={i % 2 ? "portrait-alt" : "portrait"} label={`Portrait placeholder for ${p.role}`} />
               </div>
               <p className="mt-4 text-[13px] font-bold tracking-wide text-primary uppercase">{p.role}</p>
@@ -39,9 +39,9 @@ export default function TeamPage() {
           <SectionHead label="Volunteers" title="Giving their time right now.">
             <p>Volunteers photograph, translate, verify and build. None of this would happen without them.</p>
           </SectionHead>
-          <ul className="mt-8 border-b border-ink md:ml-[232px]">
+          <ul className="mt-8 border-b border-border md:ml-[232px]">
             {volunteers.map((v, i) => (
-              <li key={i} className="grid gap-1 border-t border-ink py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_120px] sm:items-baseline sm:gap-6">
+              <li key={i} className="grid gap-1 border-t border-border py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_120px] sm:items-baseline sm:gap-6">
                 <p className="font-display text-[22px] font-semibold">{v.name}</p>
                 <p className="text-[15px]">{v.role}<span className="text-muted-foreground"> · {v.location}</span></p>
                 <p className="text-[14px] text-muted-foreground sm:text-right">Since {v.since}</p>
@@ -82,7 +82,7 @@ export default function TeamPage() {
             </div>
           ))}
         </dl>
-        <p className="mt-8 border-t-[3px] border-ink pt-5 text-[17px] md:ml-[232px]">
+        <p className="mt-8 border-t border-border pt-5 text-[17px] md:ml-[232px]">
           Write to <strong className="break-all">{site.email}</strong> with your name, where you are and how you would like to
           help. A person will reply.
         </p>

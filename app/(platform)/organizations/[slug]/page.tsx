@@ -33,7 +33,7 @@ export default async function OrganizationPage(props: PageProps<"/organizations/
               {org.city}, {org.country}
             </p>
             <h1 className="mt-2 text-[44px] leading-[1] font-semibold tracking-[-0.03em] sm:text-[68px]">{org.name}</h1>
-            <div className="mt-5 flex flex-wrap items-center gap-2 border-y border-ink py-3 text-[14px]">
+            <div className="mt-5 flex flex-wrap items-center gap-2 border-y border-border py-3 text-[14px]">
               {org.isPilot && <Badge variant="highlight">Pilot partner</Badge>}
               <span>{org.type}</span>
               {org.founded && <span className="text-muted-foreground">· Since {org.founded}</span>}
@@ -68,7 +68,7 @@ export default async function OrganizationPage(props: PageProps<"/organizations/
           </div>
 
           <aside className="space-y-8 lg:sticky lg:top-32 lg:self-start">
-            <div className="border-t-[3px] border-ink pt-4">
+            <div className="border-t border-border pt-4">
               <p className="text-[14px] font-bold">Their website</p>
               <a
                 href={siteUrl(org)}
@@ -96,7 +96,7 @@ export default async function OrganizationPage(props: PageProps<"/organizations/
                 )}
               </dl>
             </div>
-            <div className="flex items-center gap-5 border-y-[3px] border-ink py-5">
+            <div className="flex items-center gap-5 border-y border-border py-5">
               <VerifiedStamp className="size-24 shrink-0" />
               <p className="text-[15px] leading-relaxed">
                 <strong>Verified by Givehall</strong> on {formatDate(org.verifiedOn)}. A person reviewed this organization

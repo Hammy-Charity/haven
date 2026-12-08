@@ -22,9 +22,9 @@ export default function ApplyPage() {
       <Container className="grid gap-12 pb-16 sm:pb-24 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
         <ApplyForm />
         <aside className="lg:sticky lg:top-32 lg:self-start">
-          <dl className="border-b border-ink">
+          <dl className="border-b border-border">
             {notes.map(([t, d]) => (
-              <div key={t} className="border-t border-ink py-5">
+              <div key={t} className="border-t border-border py-5">
                 <dt className="font-display text-[22px] font-semibold">{t}</dt>
                 <dd className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{d}</dd>
               </div>

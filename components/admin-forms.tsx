@@ -138,7 +138,7 @@ export function OnboardForm({ app, rootDomain }: { app: Application; rootDomain:
         Approving creates their account and website, and emails them a sign-in link.
       </p>
       <OnboardFields app={app} rootDomain={rootDomain} />
-      <div className="space-y-3 border-t-[3px] border-ink pt-5">
+      <div className="space-y-3 border-t border-border pt-5">
         <FormMessage state={state} />
         <Button type="submit" size="lg" disabled={pending}>{pending ? "Approving…" : "Give final approval and send invite"}</Button>
       </div>
@@ -198,7 +198,7 @@ export function RecommendForm({ app, rootDomain, withOnboarding }: { app: Applic
         </div>
       )}
 
-      <div className="space-y-3 border-t-[3px] border-ink pt-5">
+      <div className="space-y-3 border-t border-border pt-5">
         <FormMessage state={state} />
         <Button type="submit" size="lg" disabled={pending}>{pending ? "Sending…" : "Send to the owner for approval"}</Button>
       </div>

@@ -98,7 +98,7 @@ export function SettingsForm({ defaults }: { defaults: SettingsDefaults }) {
         </div>
       </fieldset>
 
-      <div className="space-y-4 border-t-[3px] border-ink pt-6">
+      <div className="space-y-4 border-t border-border pt-6">
         <FormMessage state={state} />
         <Button type="submit" size="lg" disabled={pending}>{pending ? "Saving…" : "Save changes"}</Button>
       </div>
