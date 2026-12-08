@@ -42,7 +42,7 @@ export default async function ReportPage() {
           ].map(([k, val]) => (
             <div key={k}>
               <dt className="text-[12px] font-semibold">{k}</dt>
-              <dd className="font-display text-[24px] font-semibold tabular-nums">{val}</dd>
+              <dd className="text-[24px] font-semibold tabular-nums">{val}</dd>
             </div>
           ))}
         </dl>

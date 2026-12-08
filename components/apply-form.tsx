@@ -45,7 +45,7 @@ export function ApplyForm() {
           will go to <strong className="text-foreground break-all">{state.email}</strong>.
         </p>
         {state.demo && <p className="mt-3 inline-block bg-highlight px-2 py-1 text-[13px]">Demo mode: nothing was saved or emailed.</p>}
-        <h3 className="mt-8 font-display text-[24px] font-semibold">What happens next</h3>
+        <h3 className="mt-8 text-[24px] font-semibold">What happens next</h3>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-[16px] leading-relaxed text-muted-foreground">
           <li>We read your application ourselves.</li>
           <li>We contact you by email or WhatsApp to arrange a short conversation.</li>

@@ -72,7 +72,7 @@ export default async function OrganizationPage(props: PageProps<"/organizations/
               <p className="text-[14px] font-bold">Their website</p>
               <a
                 href={siteUrl(org)}
-                className="mt-2 block font-display text-[26px] leading-tight font-semibold break-all underline decoration-primary decoration-2 underline-offset-[6px] hover:text-primary"
+                className="mt-2 block text-[26px] leading-tight font-semibold break-all underline decoration-primary decoration-2 underline-offset-[6px] hover:text-primary"
               >
                 {siteHost(org)} ↗
               </a>

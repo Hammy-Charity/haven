@@ -54,7 +54,7 @@ export function OrgDirectory({ organizations, countries }: { organizations: Orga
         </div>
       ) : (
         <div className="border-t border-border py-12">
-          <p className="font-display text-2xl font-semibold">No organizations match that search yet.</p>
+          <p className="text-2xl font-semibold">No organizations match that search yet.</p>
           <p className="mt-1 text-muted-foreground">Try another word, or choose All countries.</p>
         </div>
       )}

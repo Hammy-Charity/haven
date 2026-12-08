@@ -25,7 +25,7 @@ export default function ApplyPage() {
           <dl className="border-b border-border">
             {notes.map(([t, d]) => (
               <div key={t} className="border-t border-border py-5">
-                <dt className="font-display text-[22px] font-semibold">{t}</dt>
+                <dt className="text-[22px] font-semibold">{t}</dt>
                 <dd className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{d}</dd>
               </div>
             ))}

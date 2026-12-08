@@ -37,7 +37,7 @@ export function SiteHeader({ account }: { account?: { href: string; label: strin
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "eyebrow border-b border-transparent py-1 text-foreground/80 transition-colors hover:text-foreground",
+                  "border-b border-transparent py-1 text-[15px] font-medium text-foreground/80 transition-colors hover:text-foreground",
                   isActive(item.href) && "border-primary text-foreground",
                 )}
               >
@@ -47,7 +47,7 @@ export function SiteHeader({ account }: { account?: { href: string; label: strin
           </nav>
 
           <div className="hidden items-center gap-5 md:flex">
-            <Link href={signIn.href} className="eyebrow text-foreground/80 hover:text-foreground">{signIn.label}</Link>
+            <Link href={signIn.href} className="text-[15px] font-medium text-foreground/80 hover:text-foreground">{signIn.label}</Link>
             <Link href="/apply" className={buttonVariants({ size: "sm", className: "h-10 px-5" })}>Apply</Link>
           </div>
 
@@ -70,7 +70,7 @@ export function SiteHeader({ account }: { account?: { href: string; label: strin
                   <Link
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className="flex h-14 items-center border-b border-border font-display text-[24px] aria-[current=page]:text-primary"
+                    className="flex h-14 items-center border-b border-border text-[24px] aria-[current=page]:text-primary"
                   >
                     {item.label}
                   </Link>

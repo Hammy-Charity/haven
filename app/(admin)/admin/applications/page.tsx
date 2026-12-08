@@ -27,7 +27,7 @@ function Row({ a }: { a: Application }) {
   return (
     <li className="relative grid gap-1 border-b border-border py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
       <div>
-        <Link href={`/admin/applications/${a.id}`} className="font-display text-[22px] leading-snug font-semibold after:absolute after:inset-0 hover:underline">
+        <Link href={`/admin/applications/${a.id}`} className="text-[22px] leading-snug font-semibold after:absolute after:inset-0 hover:underline">
           {a.orgName}
         </Link>
         <p className="text-[14px] text-muted-foreground">{a.orgType} · {a.city}, {a.country} · Applied {when(a.createdAt)}</p>

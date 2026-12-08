@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Fraunces } from "next/font/google";
+import { Jost, Libre_Caslon_Display } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Headlines: Fraunces at a light-regular weight only, so every heading stays elegant.
-const heading = Fraunces({ variable: "--font-heading", subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"] });
-const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
+// Headlines: a high-contrast Caslon for a classic, trustworthy voice.
+// Text and small headings: Jost, a clean geometric sans that stays legible on small phones.
+const heading = Libre_Caslon_Display({ variable: "--font-heading", subsets: ["latin"], weight: "400" });
+const body = Jost({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: `${site.name}: ${site.tagline}`, template: `%s · ${site.name}` },

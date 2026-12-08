@@ -81,7 +81,7 @@ export default async function OrgWebsite(props: PageProps<"/sites/[slug]">) {
 
             <section className="mt-10">
               <Kicker>Who we are</Kicker>
-              <p className="mt-4 font-display text-[26px] leading-[1.2] font-medium tracking-[-0.01em] sm:text-[32px]">{org.summary}</p>
+              <p className="mt-4 text-[26px] leading-[1.2] font-medium tracking-[-0.01em] sm:text-[32px]">{org.summary}</p>
               <p className="dropcap mt-6 text-[18px] leading-[1.7]">{org.story}</p>
             </section>
 
@@ -116,7 +116,7 @@ export default async function OrgWebsite(props: PageProps<"/sites/[slug]">) {
             </section>
 
             <section className="border-y border-border py-5">
-              <h2 className="font-display text-[26px] font-semibold">Get in touch</h2>
+              <h2 className="text-[26px] font-semibold">Get in touch</h2>
               {org.contact ? (
                 <dl className="mt-3 space-y-2 text-[15px]">
                   {org.contact.phone && <div><dt className="text-muted-foreground">Phone</dt><dd className="font-semibold">{org.contact.phone}</dd></div>}

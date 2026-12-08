@@ -46,7 +46,7 @@ export function AppShell({
       <Container className="w-full flex-1 lg:grid lg:max-w-7xl lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12">
         <aside className="print:hidden lg:border-r lg:border-border lg:pr-6">
           <div className="lg:sticky lg:top-0 lg:pt-10">
-            <p className="hidden pb-3 text-[12px] font-bold tracking-wide text-muted-foreground uppercase lg:block">Menu</p>
+            <p className="hidden pb-3 text-[13px] font-medium text-muted-foreground lg:block">Menu</p>
             <NavTabs items={nav} />
           </div>
         </aside>
@@ -70,7 +70,7 @@ export function Panel({ title, action, children, className }: { title: string; a
   return (
     <section className={className}>
       <div className="flex items-baseline justify-between gap-4 border-t border-border pt-3">
-        <h2 className="text-[22px] font-semibold tracking-[-0.01em]">{title}</h2>
+        <h2 className="font-sans text-[20px] font-semibold tracking-[-0.01em]">{title}</h2>
         {action}
       </div>
       <div className="mt-4">{children}</div>
@@ -81,9 +81,9 @@ export function Panel({ title, action, children, className }: { title: string; a
 /** A headline number. */
 export function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="border-t border-ink pt-3">
+    <div className="border-t-2 border-primary pt-3">
       <p className="text-[13px] font-semibold text-muted-foreground">{label}</p>
-      <p className="mt-1 font-display text-[34px] leading-none font-semibold tracking-[-0.02em] tabular-nums">{value}</p>
+      <p className="mt-1.5 text-[32px] leading-none font-medium tracking-[-0.02em] tabular-nums">{value}</p>
       {note && <p className="mt-1.5 text-[13px] text-muted-foreground">{note}</p>}
     </div>
   );

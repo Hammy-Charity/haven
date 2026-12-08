@@ -18,7 +18,7 @@ export default async function OrgsPage() {
         {orgs.map((o) => (
           <li key={o.slug} className="grid gap-2 border-b border-border py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6">
             <div>
-              <Link href={`/admin/organizations/${o.slug}`} className="font-display text-[22px] font-semibold hover:underline">{o.name}</Link>
+              <Link href={`/admin/organizations/${o.slug}`} className="text-[22px] font-semibold hover:underline">{o.name}</Link>
               <p className="text-[14px] text-muted-foreground">
                 {o.city}, {o.country} · Verified {formatDate(o.verifiedOn)} ·{" "}
                 <a href={siteUrl(o)} className="underline decoration-primary underline-offset-2">{siteHost(o)}</a>

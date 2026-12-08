@@ -126,7 +126,7 @@ export default function AboutPage() {
         <div className="mt-8 border-b border-border md:ml-[232px]">
           {faqs.map((f) => (
             <details key={f.q} className="group border-t border-border">
-              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-[22px] leading-snug font-semibold [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[22px] leading-snug font-semibold [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <span aria-hidden="true" className="font-sans text-3xl leading-none font-light text-primary transition-transform group-open:rotate-45">+</span>
               </summary>

@@ -47,7 +47,7 @@ export function SettingsForm({ defaults }: { defaults: SettingsDefaults }) {
   return (
     <form action={action} className="space-y-10">
       <fieldset className="space-y-5">
-        <legend className="rule-heavy w-full pt-3 font-display text-[24px] font-semibold">Your story</legend>
+        <legend className="rule-heavy w-full pt-3 text-[24px] font-semibold">Your story</legend>
         <div className="space-y-2">
           <Label htmlFor="s-summary" className="block">One-sentence summary</Label>
           <p className="text-sm text-muted-foreground">Shown in the Givehall directory and at the top of your site.</p>
@@ -60,7 +60,7 @@ export function SettingsForm({ defaults }: { defaults: SettingsDefaults }) {
       </fieldset>
 
       <fieldset className="space-y-5">
-        <legend className="rule-heavy w-full pt-3 font-display text-[24px] font-semibold">Contact details</legend>
+        <legend className="rule-heavy w-full pt-3 text-[24px] font-semibold">Contact details</legend>
         <p className="text-sm text-muted-foreground">These appear on your website. Leave any blank to hide it.</p>
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2"><Label htmlFor="s-email" className="block">Email</Label><Input id="s-email" name="email" type="email" defaultValue={defaults.email} /></div>
@@ -71,7 +71,7 @@ export function SettingsForm({ defaults }: { defaults: SettingsDefaults }) {
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="rule-heavy w-full pt-3 font-display text-[24px] font-semibold">Template</legend>
+        <legend className="rule-heavy w-full pt-3 text-[24px] font-semibold">Template</legend>
         <div className="grid gap-3 sm:grid-cols-3">
           {templates.map((t) => (
             <label key={t.id} className={`flex cursor-pointer flex-col border-[1.5px] p-4 has-[:checked]:border-ink has-[:checked]:bg-highlight has-[:checked]:text-highlight-foreground ${t.available ? "border-input" : "cursor-not-allowed border-dashed border-input opacity-60"}`}>
@@ -87,7 +87,7 @@ export function SettingsForm({ defaults }: { defaults: SettingsDefaults }) {
       </fieldset>
 
       <fieldset className="space-y-3">
-        <legend className="rule-heavy w-full pt-3 font-display text-[24px] font-semibold">Your own domain</legend>
+        <legend className="rule-heavy w-full pt-3 text-[24px] font-semibold">Your own domain</legend>
         <div className="space-y-2">
           <Label htmlFor="s-domain" className="block">Domain you own <span className="font-normal text-muted-foreground">(optional)</span></Label>
           <Input id="s-domain" name="customDomain" placeholder="www.yourcharity.org" defaultValue={defaults.customDomain} autoCapitalize="none" spellCheck={false} />

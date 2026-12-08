@@ -42,7 +42,7 @@ export default function TeamPage() {
           <ul className="mt-8 border-b border-border md:ml-[232px]">
             {volunteers.map((v, i) => (
               <li key={i} className="grid gap-1 border-t border-border py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_120px] sm:items-baseline sm:gap-6">
-                <p className="font-display text-[22px] font-semibold">{v.name}</p>
+                <p className="text-[22px] font-semibold">{v.name}</p>
                 <p className="text-[15px]">{v.role}<span className="text-muted-foreground"> · {v.location}</span></p>
                 <p className="text-[14px] text-muted-foreground sm:text-right">Since {v.since}</p>
               </li>
@@ -77,7 +77,7 @@ export default function TeamPage() {
         <dl className="mt-8 md:ml-[232px]">
           {openRoles.map((r) => (
             <div key={r.title} className="grid gap-2 border-t border-border py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] sm:gap-8">
-              <dt className="font-display text-[24px] leading-tight font-semibold">{r.title}</dt>
+              <dt className="text-[24px] leading-tight font-semibold">{r.title}</dt>
               <dd className="text-[16px] leading-relaxed text-muted-foreground">{r.body}</dd>
             </div>
           ))}

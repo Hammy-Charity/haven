@@ -37,7 +37,7 @@ export default function MissionPage() {
           <div className="border-t border-border py-12 sm:py-16 md:border-t-0 md:pl-10">
             <Kicker>Our vision</Kicker>
             <p className="mt-6 font-display text-[30px] leading-[1.15] font-medium tracking-[-0.015em] sm:text-[38px]">
-              A world where no good organization goes <em className="text-primary">unseen or unsupported</em> because it
+              A world where no good organization goes unseen or unsupported because it
               lacks money or technical skills.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function MissionPage() {
           <dl className="mt-8 md:ml-[232px]">
             {values.map((v) => (
               <div key={v.title} className="grid gap-2 border-t border-border py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:gap-8">
-                <dt className="font-display text-[24px] leading-tight font-semibold">{v.title}</dt>
+                <dt className="text-[24px] leading-tight font-semibold">{v.title}</dt>
                 <dd className="text-[16px] leading-relaxed text-muted-foreground">{v.body}</dd>
               </div>
             ))}
